@@ -1,0 +1,15 @@
+<h1>Categorías del restaurante</h1>
+
+<section class="categorias">
+  <ul>
+    @for (c of categorias(); track c.id) {
+      <li>{{ c.nombre }}</li>
+    } @empty {
+      <p>Cargando categorías...</p>
+    }
+  </ul>
+</section>
+
+<!-- Opcional: botón para volver al menú de platos -->
+<a routerLink="/carta">Ver el menú de platos</a>
+

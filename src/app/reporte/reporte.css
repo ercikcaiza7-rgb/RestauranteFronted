@@ -1,0 +1,193 @@
+.reporte-contenedor {
+  max-width: 960px;
+  margin: 1.5rem auto;
+  padding: 0 1rem 2rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #1f2937;
+}
+
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 1rem;
+}
+
+.encabezado h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.subtitulo {
+  margin: 0.25rem 0 0;
+  color: #6b7280;
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.selector-fecha {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.selector-fecha input {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.btn-volver {
+  text-decoration: none;
+  padding: 0.5rem 0.9rem;
+  background: #f3f4f6;
+  color: #111827;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+/* Tarjetas KPI */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.tarjeta {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tarjeta-titulo {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.tarjeta-valor {
+  font-size: 1.75rem;
+  color: #111827;
+}
+
+.tarjeta small {
+  color: #9ca3af;
+}
+
+/* Paneles */
+.panel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.panel h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+/* Barras CSS por estado */
+.lista-barras {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.fila-barra {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.etiqueta-barra {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.pista-barra {
+  width: 100%;
+  height: 16px;
+  background-color: #f3f4f6;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.relleno-barra {
+  height: 100%;
+  background-color: #2563eb;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.relleno-barra[data-estado='Entregado'],
+.relleno-barra[data-estado='Pagado'] {
+  background-color: #16a34a;
+}
+
+.relleno-barra[data-estado='Pendiente'] {
+  background-color: #f59e0b;
+}
+
+.relleno-barra[data-estado='EnPreparacion'],
+.relleno-barra[data-estado='Preparando'] {
+  background-color: #3b82f6;
+}
+
+.relleno-barra[data-estado='Cancelado'] {
+  background-color: #dc2626;
+}
+
+/* Tabla Top 5 */
+.tabla-top {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-top th,
+.tabla-top td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.tabla-top th {
+  background-color: #f9fafb;
+  font-weight: 600;
+  color: #374151;
+}
+
+.tabla-top .num {
+  text-align: right;
+}
+
+.vacio,
+.mensaje-estado {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.mensaje-error {
+  color: #dc2626;
+  font-weight: 600;
+}

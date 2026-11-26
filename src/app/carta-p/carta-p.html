@@ -1,0 +1,17 @@
+<h1>Menú del restaurante</h1>
+<a routerLink="/categorias">Ver categorías</a>
+
+<section class="menu">
+  @for (p of platos(); track p.id) {
+    <article class="plato">
+      <h2>{{ p.nombre }}</h2>
+      <p>{{ p.descripcion }}</p>
+      <b>{{ p.precio | currency }}</b>
+      <p>Categoría: {{p.categoria}}</p>
+    </article>
+  } @empty {
+    <p>Cargando el menú…</p>
+  }
+</section>
+
+

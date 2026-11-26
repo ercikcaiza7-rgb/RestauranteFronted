@@ -1,0 +1,46 @@
+/* Título principal */
+h1 {
+  text-align: center;
+  color: #333;
+  font-family: Arial, sans-serif;
+  margin-bottom: 24px;
+}
+
+/* Diseño de cada tarjeta de platillo */
+.productos {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 16px auto;
+  max-width: 400px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+}
+
+.productos h2 {
+  margin-top: 0;
+  color: #d35400; /* Color naranja/restaurante */
+}
+
+.productos p {
+  margin: 6px 0;
+  color: #555;
+}
+
+/* Estilo para el botón de Inicio */
+button {
+  display: block;
+  margin: 24px auto;
+  padding: 10px 24px;
+  background-color: #d35400;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #e67e22;
+}

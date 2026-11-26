@@ -1,0 +1,104 @@
+<div class="reporte-contenedor">
+  <header class="encabezado">
+    <div>
+      <h1>Reporte Diario de Ventas</h1>
+      <p class="subtitulo">Resumen operativo del restaurante</p>
+    </div>
+
+    <div class="acciones">
+      <label class="selector-fecha">
+        <span>Fecha:</span>
+        <input
+          type="date"
+          [ngModel]="fechaSeleccionada()"
+          (ngModelChange)="cambiarFecha($event)"
+        />
+      </label>
+      <a routerLink="/" class="btn-volver">← Inicio</a>
+    </div>
+  </header>
+
+  @if (cargando()) {
+    <p class="mensaje-estado">Cargando reporte del día...</p>
+  } @else if (error()) {
+    <p class="mensaje-error">{{ error() }}</p>
+  } @else if (reporte(); as r) {
+    <!-- 1. Tarjetas resumen con pipe currency -->
+    <section class="tarjetas">
+      <article class="tarjeta">
+        <span class="tarjeta-titulo">Total Vendido</span>
+        <strong class="tarjeta-valor">{{ r.totalVendido | currency }}</strong>
+        <small>Pedidos entregados / pagados</small>
+      </article>
+
+      <article class="tarjeta">
+        <span class="tarjeta-titulo">Número de Pedidos</span>
+        <strong class="tarjeta-valor">{{ r.totalPedidos }}</strong>
+        <small>Pedidos registrados en el día</small>
+      </article>
+
+      <article class="tarjeta">
+        <span class="tarjeta-titulo">Ticket Promedio</span>
+        <strong class="tarjeta-valor">{{ r.ticketPromedio | currency }}</strong>
+        <small>Promedio por pedido cobrado</small>
+      </article>
+    </section>
+
+    <!-- 2. Barras por estado hechas con CSS -->
+    <section class="panel">
+      <h2>Pedidos por Estado</h2>
+
+      @if (r.porEstado.length === 0) {
+        <p class="vacio">No hay pedidos registrados en esta fecha.</p>
+      } @else {
+        <div class="lista-barras">
+          @for (item of r.porEstado; track item.estado) {
+            <div class="fila-barra">
+              <div class="etiqueta-barra">
+                <span>{{ item.estado }}</span>
+                <strong>{{ item.cantidad }}</strong>
+              </div>
+              <div class="pista-barra">
+                <div
+                  class="relleno-barra"
+                  [attr.data-estado]="item.estado"
+                  [style.width.%]="porcentajeBarra(item.cantidad)"
+                ></div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    <!-- 3. Tabla Top 5 Platos más vendidos -->
+    <section class="panel">
+      <h2>Top 5 Platos Más Vendidos</h2>
+
+      @if (r.topPlatos.length === 0) {
+        <p class="vacio">No hay platos vendidos en esta fecha.</p>
+      } @else {
+        <table class="tabla-top">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Plato</th>
+              <th class="num">Cantidad</th>
+              <th class="num">Total Generado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (plato of r.topPlatos; track plato.plato; let i = $index) {
+              <tr>
+                <td>{{ i + 1 }}</td>
+                <td>{{ plato.plato }}</td>
+                <td class="num">{{ plato.cantidad }}</td>
+                <td class="num">{{ plato.total | currency }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </section>
+  }
+</div>
