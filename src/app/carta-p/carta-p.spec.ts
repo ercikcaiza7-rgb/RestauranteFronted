@@ -1,4 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { CartaP } from './carta-p';
 
 describe('CartaP', () => {
@@ -8,11 +11,16 @@ describe('CartaP', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CartaP],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CartaP);
     component = fixture.componentInstance;
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('http://localhost:5218/platos').flush([]);
+    http.expectOne('http://localhost:5218/categorias').flush([]);
     await fixture.whenStable();
+    http.verify();
   });
 
   it('should create', () => {

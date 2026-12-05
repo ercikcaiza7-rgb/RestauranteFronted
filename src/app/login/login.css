@@ -1,0 +1,29 @@
+.login-card {
+  max-width: 380px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.form-field {
+  margin-bottom: 1rem;
+}
+
+.form-field input {
+  width: 100%;
+  padding: 8px;
+}
+
+.error-message {
+  color: #c0392b;
+}
+
+.login-submit {
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.back-link {
+  margin-left: 1rem;
+}

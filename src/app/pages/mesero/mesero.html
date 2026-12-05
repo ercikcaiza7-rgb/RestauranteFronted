@@ -1,0 +1,38 @@
+<h1>Mesero</h1>
+<button (click)="cargar()">Actualizar</button>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+<div class="columnas">
+  <!-- Columna 1: Nuevos (Pendiente) -->
+  <section>
+    <h2>Nuevos ({{ porConfirmar().length }})</h2>
+    @for (p of porConfirmar(); track p.id) {
+      <article class="ticket">
+        <span><b>Mesa {{ p.mesa }}</b> · {{ p.total | currency }}</span>
+        @if (auth.tieneRol('Mesero')) {
+          <button (click)="avanzar(p)">Confirmar</button>
+        }
+      </article>
+    } @empty {
+      <p>No hay pedidos nuevos.</p>
+    }
+  </section>
+
+  <!-- Columna 2: Listos para llevar (Listo) -->
+  <section>
+    <h2>Listos para llevar ({{ listos().length }})</h2>
+    @for (p of listos(); track p.id) {
+      <article class="ticket">
+        <span><b>Mesa {{ p.mesa }}</b> · {{ p.total | currency }}</span>
+        @if (auth.tieneRol('Mesero')) {
+          <button (click)="avanzar(p)">Entregado</button>
+        }
+      </article>
+    } @empty {
+      <p>No hay pedidos listos.</p>
+    }
+  </section>
+</div>

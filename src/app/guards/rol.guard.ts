@@ -2,17 +2,18 @@ import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { AuthApi } from '../services/auth-api';
 
-export const rolGuard = (rolesPermitidos: string[]): CanActivateFn => {
-  return () => {
-    const auth = inject(AuthApi);
-    const router = inject(Router);
-    const rol = auth.obtenerRol();
+export const rolGuard: CanActivateFn = (route) => {
+  const auth = inject(AuthApi);
+  const router = inject(Router);
 
-    if (rol && rolesPermitidos.includes(rol)) {
-      return true;
-    }
+  // Los roles permitidos se escriben en la ruta: data: { roles: [...] }
+  const roles = (route.data?.['roles'] as string[]) ?? [];
 
-    alert('Acceso denegado: esta sección es exclusiva para Administrador.');
-    return router.createUrlTree(['/login']);
-  };
+  if (auth.tieneRol(...roles)) {
+    return true;
+  }
+
+  // Por ahora redirige a /login hasta que creemos /sin-permiso en el siguiente paso
+    return router.createUrlTree(['/sin-permiso']);
+
 };

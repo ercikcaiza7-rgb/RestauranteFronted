@@ -1,1 +1,52 @@
-<router-outlet/>
+<header class="app-header">
+  <div class="navbar-shell">
+    <a class="brand" routerLink="/" aria-label="Restaurante ITQ, ir al inicio">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>Restaurante <strong>ITQ</strong></span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Navegación principal">
+      <ul class="nav-list">
+        <li>
+          <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            Inicio
+          </a>
+        </li>
+        <li><a routerLink="/carta" routerLinkActive="active">Carta</a></li>
+        <li><a routerLink="/pedido" routerLinkActive="active">Pedido</a></li>
+        <li><a routerLink="/categorias" routerLinkActive="active">Categorías</a></li>
+
+                @if (auth.tieneRol('Administrador')) {
+          <li><a routerLink="/reporte" routerLinkActive="active">Reporte</a></li>
+        }
+        @if (auth.tieneRol('Mesero', 'Administrador')) {
+          <li><a routerLink="/mesero" routerLinkActive="active">Mesero</a></li>
+        }
+        @if (auth.tieneRol('Cocina', 'Administrador')) {
+          <li><a routerLink="/cocina" routerLinkActive="active">Cocina</a></li>
+        }
+
+        @if (!auth.estaLogueado()) {
+          <li><a routerLink="/login" routerLinkActive="active">Iniciar sesión</a></li>
+        }
+
+      </ul>
+    </nav>
+
+    @if (auth.usuarioActual(); as usuario) {
+      <div class="session-panel" aria-label="Sesión activa">
+        <div class="session-details">
+          <span class="session-name">{{ usuario.nombre }}</span>
+          <span class="role-badge">{{ usuario.rol }}</span>
+        </div>
+        <button class="logout-button" type="button" (click)="salir()">
+          Cerrar sesión
+        </button>
+      </div>
+    }
+  </div>
+</header>
+
+<main class="page-content">
+  <router-outlet />
+</main>

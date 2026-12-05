@@ -1,5 +1,9 @@
 <h1>Menú del restaurante</h1>
-<a routerLink="/categorias">Ver categorías</a>
+
+<div class="acciones-superiores">
+  <a routerLink="/categorias">Ver categorías</a>
+  <a routerLink="/plato/nuevo">+ Nuevo plato</a>
+</div>
 
 <section class="menu">
   @for (p of platos(); track p.id) {
@@ -7,11 +11,13 @@
       <h2>{{ p.nombre }}</h2>
       <p>{{ p.descripcion }}</p>
       <b>{{ p.precio | currency }}</b>
-      <p>Categoría: {{p.categoria}}</p>
+      <p>Categoría: {{ p.categoria }}</p>
+
+      <div class="acciones-plato">
+        <a [routerLink]="['/plato/editar', p.id]">Editar</a>
+      </div>
     </article>
   } @empty {
     <p>Cargando el menú…</p>
   }
 </section>
-
-

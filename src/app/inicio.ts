@@ -11,6 +11,7 @@ import { AuthApi } from './services/auth-api';
 
     @if (auth.usuarioActual(); as u) {
       <p>Sesión activa: <strong>{{ u.nombre }}</strong> ({{ u.rol }})</p>
+      <button type="button" (click)="auth.cerrarSesion()">Cerrar sesión</button>
     }
 
     <button type="button" routerLink="/carta">Ver carta</button>

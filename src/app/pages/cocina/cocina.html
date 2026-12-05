@@ -1,0 +1,38 @@
+<h1>Cocina</h1>
+<button (click)="cargar()">Actualizar</button>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+<div class="columnas">
+  <!-- Columna 1: Por preparar -->
+  <section>
+    <h2>Por preparar ({{ porPreparar().length }})</h2>
+    @for (p of porPreparar(); track p.id) {
+      <article class="ticket">
+        <b>Mesa {{ p.mesa }}</b> · pedido #{{ p.id }}
+        @if (auth.tieneRol('Cocina')) {
+          <button (click)="avanzar(p)">Empezar</button>
+        }
+      </article>
+    } @empty {
+      <p>No hay pedidos confirmados.</p>
+    }
+  </section>
+
+  <!-- Columna 2: En preparación -->
+  <section>
+    <h2>En preparación ({{ enPreparacion().length }})</h2>
+    @for (p of enPreparacion(); track p.id) {
+      <article class="ticket">
+        <b>Mesa {{ p.mesa }}</b> · pedido #{{ p.id }}
+        @if (auth.tieneRol('Cocina')) {
+          <button (click)="avanzar(p)">Listo</button>
+        }
+      </article>
+    } @empty {
+      <p>No hay pedidos en preparación.</p>
+    }
+  </section>
+</div>

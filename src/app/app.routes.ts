@@ -5,7 +5,13 @@ import { Pedido } from './pedido/pedido';
 import { Categorias } from './categorias/categorias';
 import { Reporte } from './reporte/reporte';
 import { Login } from './login/login';
+import { PlatoForm } from './pages/plato-form/plato-form';
+import { Mesero } from './pages/mesero/mesero';
+import { Cocina } from './pages/cocina/cocina';
+import { SinPermiso } from './pages/sin-permiso/sin-permiso';
 import { rolGuard } from './guards/rol.guard';
+import { authGuard } from './guards/auth.guard';
+
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -13,9 +19,47 @@ export const routes: Routes = [
   { path: 'pedido', component: Pedido },
   { path: 'categorias', component: Categorias },
   { path: 'login', component: Login },
+
+  // Ruta /panel pedida en la rúbrica
+  {
+    path: 'panel',
+    component: Inicio,
+    canActivate: [authGuard],
+  },
+
+  // Rutas por rol con authGuard + rolGuard
+  {
+    path: 'mesero',
+    component: Mesero,
+    canActivate: [authGuard, rolGuard],
+    data: { roles: ['Mesero', 'Administrador'] },
+  },
+  {
+    path: 'cocina',
+    component: Cocina,
+    canActivate: [authGuard, rolGuard],
+    data: { roles: ['Cocina', 'Administrador'] },
+  },
+  {
+    path: 'sin-permiso',
+    component: SinPermiso,
+  },
   {
     path: 'reporte',
     component: Reporte,
-    canActivate: [rolGuard(['Administrador'])],
+    canActivate: [authGuard, rolGuard],
+    data: { roles: ['Administrador'] },
+  },
+  {
+    path: 'plato/nuevo',
+    component: PlatoForm,
+    canActivate: [authGuard, rolGuard],
+    data: { roles: ['Administrador'] },
+  },
+  {
+    path: 'plato/editar/:id',
+    component: PlatoForm,
+    canActivate: [authGuard, rolGuard],
+    data: { roles: ['Administrador'] },
   },
 ];

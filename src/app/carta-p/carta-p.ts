@@ -13,6 +13,6 @@ import { toSignal } from '@angular/core/rxjs-interop';
 export class CartaP {
   private api = inject(MenuApi);
   
-  platos = toSignal(this.api.platos(), { initialValue: [] });
+  platos = toSignal(this.api.listar(), { initialValue: [] });
   categorias = toSignal(this.api.categorias(), { initialValue: [] }); // <-- Nuevo
 }
