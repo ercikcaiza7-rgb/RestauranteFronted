@@ -1,0 +1,86 @@
+<section class="admin-wrapper">
+  <div class="admin-container">
+    <div class="admin-header">
+      <div>
+        <span class="eyebrow">Administración de carta</span>
+        <h1 class="titulo-principal">Platos</h1>
+        <p class="subtitulo">Revisa y actualiza los platos disponibles en el restaurante.</p>
+      </div>
+      <a routerLink="/admin/platos/nuevo" class="btn-agregar">Agregar plato</a>
+    </div>
+
+    @if (error()) {
+      <div class="alerta-error" role="alert">{{ error() }}</div>
+    }
+
+    @if (mensajeExito()) {
+      <div class="alerta-exito" role="status">{{ mensajeExito() }}</div>
+    }
+
+    <!-- Confirmación Sí / No antes de eliminar -->
+    @if (platoAEliminar(); as plato) {
+      <div class="confirmacion-card" role="dialog" aria-label="Confirmar eliminación">
+        <p>
+          ¿Estás seguro de que deseas eliminar <strong>{{ plato.nombre }}</strong>? Esta acción no se puede deshacer.
+        </p>
+        <div class="confirmacion-botones">
+          <button type="button" class="btn-confirmar-si" (click)="confirmarEliminacion()">
+            Sí, eliminar
+          </button>
+          <button type="button" class="btn-confirmar-no" (click)="cancelarEliminacion()">
+            No, cancelar
+          </button>
+        </div>
+      </div>
+    }
+
+    @if (cargando()) {
+      <p class="estado-carga">Cargando platos...</p>
+    } @else {
+      <div class="tabla-card">
+        <table class="tabla-platos">
+          <thead>
+            <tr>
+              <th>Plato</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Disponibilidad</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of platos(); track p.id) {
+              <tr>
+                <td class="col-plato">
+                  <div class="plato-nombre">{{ p.nombre }}</div>
+                  <div class="plato-desc">{{ p.descripcion || 'Sin descripción' }}</div>
+                </td>
+                <td class="col-cat">{{ nombreCategoria(p) }}</td>
+                <td class="col-precio">{{ p.precio | currency }}</td>
+                <td>
+                  <span class="badge-estado" [class.no-disponible]="!p.disponible">
+                    {{ p.disponible ? 'Disponible' : 'No disponible' }}
+                  </span>
+                </td>
+                <td class="col-acciones">
+                  <a [routerLink]="['/admin/platos', p.id]" class="btn-accion-editar">Editar</a>
+                  <button
+                    type="button"
+                    class="btn-accion-eliminar"
+                    (click)="pedirConfirmacion(p)"
+                  >
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="vacio">No hay platos registrados en la carta.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

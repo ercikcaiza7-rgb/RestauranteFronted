@@ -55,7 +55,8 @@ export class PlatoForm implements OnInit {
     peticion.subscribe({
       next: () => {
         this.guardando.set(false);
-        this.router.navigate(['/carta']); // Redirige a tu ruta 'carta'
+        this.router.navigate(['/admin/platos']);
+
       },
       error: (err: HttpErrorResponse) => {
         this.guardando.set(false);
@@ -64,7 +65,8 @@ export class PlatoForm implements OnInit {
     });
   }
 
-  private obtenerError(err: HttpErrorResponse): string {
-    return err.error?.message || err.error || 'Ocurrió un error al guardar el plato.';
-  }
+  private obtenerError(err: Error): string {
+  return err.message || 'Ocurrió un error al guardar el plato.';
+}
+
 }

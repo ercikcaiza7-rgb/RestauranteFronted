@@ -11,7 +11,7 @@ import { Cocina } from './pages/cocina/cocina';
 import { SinPermiso } from './pages/sin-permiso/sin-permiso';
 import { rolGuard } from './guards/rol.guard';
 import { authGuard } from './guards/auth.guard';
-
+import { AdminPlatos } from './pages/admin-platos/admin-platos';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -58,6 +58,24 @@ export const routes: Routes = [
   },
   {
     path: 'plato/editar/:id',
+    component: PlatoForm,
+    canActivate: [authGuard, rolGuard],
+    data: { roles: ['Administrador'] },
+  },
+  {
+    path: 'admin/platos',
+    component: AdminPlatos,
+    canActivate: [authGuard, rolGuard],
+    data: { roles: ['Administrador'] },
+  },
+  {
+    path: 'admin/platos/nuevo',
+    component: PlatoForm,
+    canActivate: [authGuard, rolGuard],
+    data: { roles: ['Administrador'] },
+  },
+  {
+    path: 'admin/platos/:id',
     component: PlatoForm,
     canActivate: [authGuard, rolGuard],
     data: { roles: ['Administrador'] },

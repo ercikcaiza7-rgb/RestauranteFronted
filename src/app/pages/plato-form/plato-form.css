@@ -1,0 +1,120 @@
+.form-wrapper {
+  background-color: #f8f8f5;
+  min-height: calc(100vh - 70px);
+  padding: 2.5rem 1.5rem;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.form-card {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #e5e7e4;
+  border-radius: 6px;
+  padding: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.8rem;
+  color: #5c6b66;
+  margin-bottom: 0.25rem;
+}
+
+.form-titulo {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  color: #16302b;
+  margin: 0 0 1.5rem 0;
+}
+
+.plato-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1e2926;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cfd5d2;
+  border-radius: 4px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: #1e2926;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+  outline: none;
+  border-color: #1b3b34;
+}
+
+.fila-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.checkbox-campo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #1e2926;
+  cursor: pointer;
+}
+
+.form-acciones {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-guardar {
+  background-color: #1b3b34;
+  color: #ffffff;
+  border: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-guardar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-cancelar {
+  color: #4a5854;
+  text-decoration: underline;
+  font-size: 0.9rem;
+}
+
+.alerta-error {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+}

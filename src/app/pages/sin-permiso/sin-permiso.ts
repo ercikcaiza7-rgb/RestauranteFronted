@@ -6,11 +6,33 @@ import { AuthApi } from '../../services/auth-api';
   selector: 'app-sin-permiso',
   imports: [RouterLink],
   template: `
-    <h1>No tienes permiso</h1>
-    <p>Tu rol ({{ auth.rol() }}) no puede abrir esa pantalla.</p>
-    <a [routerLink]="auth.inicio()">Ir a mi inicio</a>
+    <section class="sin-permiso">
+      <h1>403 · Sin permiso</h1>
+      <p>
+        Hola, {{ auth.usuarioActual()?.nombre }}.
+        Tu rol es <b>{{ auth.usuarioActual()?.rol }}</b>.
+      </p>
+      <p>Esta página es solo para el Administrador.</p>
+      <a routerLink="/">Volver al inicio</a>
+    </section>
+  `,
+  styles: `
+    .sin-permiso {
+      max-width: 520px;
+      margin: 80px auto;
+      text-align: center;
+      font-family: 'Segoe UI', Arial;
+    }
+    h1 {
+      color: #c0392b;
+    }
+    a {
+      color: #3498db;
+      font-weight: 600;
+    }
   `,
 })
 export class SinPermiso {
   auth = inject(AuthApi);
 }
+
