@@ -25,8 +25,28 @@ export class AuthApi {
     switch (this.rol()) {
       case 'Mesero': return '/mesero';
       case 'Cocina': return '/cocina';
+      case 'Cliente': return '/carta';
       default: return '/reporte'; // O '/panel' si creaste el componente Panel
     }
+  }
+
+  registrarCliente(nombre: string, correo: string, password: string) {
+    return this.http
+      .post<LoginRespuesta>(`${this.urlAuth}/registro-cliente`, {
+        nombre,
+        correo,
+        password
+      })
+      .pipe(
+        tap((res) => {
+          if (this.esNavegador) {
+            localStorage.setItem('token', res.token);
+            localStorage.setItem('expira', res.expira);
+            localStorage.setItem('usuario', JSON.stringify(res.usuario));
+          }
+          this.usuarioActual.set(res.usuario);
+        })
+      );
   }
   // ------------------------------------------------------------------
 

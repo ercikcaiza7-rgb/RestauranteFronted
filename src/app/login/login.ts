@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthApi } from '../services/auth-api';
 
 @Component({
@@ -13,11 +13,16 @@ import { AuthApi } from '../services/auth-api';
 export class Login {
   private auth = inject(AuthApi);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   correo = 'erick.caiza@itq.edu.ec';
   password = '';
   cargando = signal(false);
   error = signal('');
+
+  get returnUrl(): string | null {
+    return this.route.snapshot.queryParamMap.get('returnUrl');
+  }
 
   entrar() {
     this.cargando.set(true);
@@ -26,13 +31,13 @@ export class Login {
     this.auth.login(this.correo, this.password).subscribe({
       next: () => {
         this.cargando.set(false);
-        this.router.navigateByUrl(this.auth.inicio());
+        const destino = this.returnUrl || this.auth.inicio();
+        this.router.navigateByUrl(destino);
       },
       error: () => {
         this.cargando.set(false);
         this.error.set('Correo o contraseña incorrectos.');
       },
     });
-
   }
 }

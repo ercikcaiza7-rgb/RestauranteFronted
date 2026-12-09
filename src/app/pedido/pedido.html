@@ -10,7 +10,16 @@
       }
     </header>
 
-    @if (carrito.items().length === 0) {
+    @if (pedidoConfirmadoId()) {
+      <div class="estado-vacio">
+        <p class="vacio-titulo">¡Pedido #{{ pedidoConfirmadoId() }} enviado a cocina!</p>
+        <p class="vacio-sub">Gracias, {{ auth.usuarioActual()?.nombre }}. Tu orden ya está en proceso.</p>
+        <div class="acciones-vacio">
+          <a routerLink="/carta" class="btn-primario" (click)="pedidoConfirmadoId.set(null)">Seguir pidiendo</a>
+          <a routerLink="/" class="btn-secundario">Volver al inicio</a>
+        </div>
+      </div>
+    } @else if (carrito.items().length === 0) {
       <div class="estado-vacio">
         <p class="vacio-titulo">Tu pedido está vacío</p>
         <p class="vacio-sub">Explora nuestra carta y agrega tus platos favoritos.</p>
@@ -59,12 +68,57 @@
         <span class="total-monto">{{ carrito.total() | currency }}</span>
       </div>
 
-      <footer class="pedido-footer">
+      @if (error()) {
+        <p style="color: #dc2626; margin: 0.75rem 0; font-weight: 500;">{{ error() }}</p>
+      }
+
+      @if (!auth.estaLogueado()) {
+        <div style="margin: 1rem 0; padding: 1rem; border-radius: 8px; background: #fef3c7; color: #92400e;">
+          <p style="margin: 0 0 0.75rem 0; font-weight: 600;">
+            Inicia sesión o regístrate para confirmar tu pedido.
+          </p>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <a routerLink="/login" [queryParams]="{ returnUrl: '/pedido' }" class="btn-primario">
+              Iniciar sesión
+            </a>
+            <a routerLink="/registro" [queryParams]="{ returnUrl: '/pedido' }" class="btn-secundario">
+              Registrarme como cliente
+            </a>
+          </div>
+        </div>
+      } @else {
+        <div style="margin: 1rem 0; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <label for="mesaSelect" style="font-weight: 600;">Selecciona tu mesa:</label>
+          <select
+            id="mesaSelect"
+            [ngModel]="mesaId()"
+            (ngModelChange)="mesaId.set(+$event)"
+            style="padding: 0.5rem 0.75rem; border-radius: 6px; border: 1px solid #cbd5e1;"
+          >
+            @for (m of mesas(); track m.id) {
+              <option [value]="m.id">Mesa #{{ m.numero }} (Cap. {{ m.capacidad }})</option>
+            }
+          </select>
+        </div>
+      }
+
+      <footer class="pedido-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
         <div class="footer-izq">
           <button type="button" class="btn-peligro" (click)="carrito.vaciar()">Vaciar carrito</button>
-          <a routerLink="/" class="btn-secundario">Inicio</a>
         </div>
-        <a routerLink="/carta" class="btn-primario">+ Seguir pidiendo</a>
+        <div class="footer-der" style="display: flex; gap: 0.75rem;">
+          <a routerLink="/carta" class="btn-secundario">Seguir agregando</a>
+          @if (auth.estaLogueado()) {
+            <button
+              type="button"
+              class="btn-primario"
+              [disabled]="enviando() || mesas().length === 0"
+              (click)="confirmarPedido()"
+            >
+              {{ enviando() ? 'Enviando pedido...' : 'Confirmar pedido' }}
+            </button>
+          }
+        </div>
       </footer>
     }
   </div>

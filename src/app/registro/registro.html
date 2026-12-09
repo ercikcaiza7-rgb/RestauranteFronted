@@ -1,0 +1,32 @@
+<div class="login-card">
+  <h2>Crear cuenta de cliente</h2>
+  <form (ngSubmit)="registrar()">
+    <div class="form-field">
+      <label for="nombre">Nombre completo:</label><br />
+      <input id="nombre" type="text" [(ngModel)]="nombre" name="nombre" required />
+    </div>
+    <div class="form-field">
+      <label for="correo">Correo:</label><br />
+      <input id="correo" type="email" [(ngModel)]="correo" name="correo" required />
+    </div>
+    <div class="form-field">
+      <label for="password">Contraseña (mín. 8 caracteres):</label><br />
+      <input id="password" type="password" [(ngModel)]="password" name="password" minlength="8" required />
+    </div>
+    @if (error()) {
+      <p class="error-message">{{ error() }}</p>
+    }
+    <button class="login-submit" type="submit" [disabled]="cargando()">
+      {{ cargando() ? 'Registrando...' : 'Crear cuenta y continuar' }}
+    </button>
+
+    <p style="margin-top: 1rem; font-size: 0.9rem; text-align: center;">
+      ¿Ya tienes cuenta?
+      <a [routerLink]="['/login']" [queryParams]="returnUrl ? { returnUrl } : null">
+        Inicia sesión
+      </a>
+    </p>
+
+    <a routerLink="/" class="back-link">Volver</a>
+  </form>
+</div>

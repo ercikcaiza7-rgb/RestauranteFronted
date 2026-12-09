@@ -12,6 +12,7 @@ import { SinPermiso } from './pages/sin-permiso/sin-permiso';
 import { rolGuard } from './guards/rol.guard';
 import { authGuard } from './guards/auth.guard';
 import { AdminPlatos } from './pages/admin-platos/admin-platos';
+import { Registro } from './registro/registro';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -19,6 +20,7 @@ export const routes: Routes = [
   { path: 'pedido', component: Pedido },
   { path: 'categorias', component: Categorias },
   { path: 'login', component: Login },
+   { path: 'registro', component: Registro },
 
   // Ruta /panel pedida en la rúbrica
   {

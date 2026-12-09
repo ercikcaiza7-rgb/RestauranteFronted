@@ -15,6 +15,14 @@
     <button class="login-submit" type="submit" [disabled]="cargando()">
       {{ cargando() ? 'Ingresando...' : 'Entrar' }}
     </button>
+
+    <p style="margin-top: 1rem; font-size: 0.9rem; text-align: center;">
+      ¿No tienes cuenta?
+      <a [routerLink]="['/registro']" [queryParams]="returnUrl ? { returnUrl } : null">
+        Regístrate como cliente
+      </a>
+    </p>
+
     <a routerLink="/" class="back-link">Volver</a>
   </form>
 </div>
