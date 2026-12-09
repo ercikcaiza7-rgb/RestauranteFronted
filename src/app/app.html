@@ -13,10 +13,14 @@
           </a>
         </li>
         <li><a routerLink="/carta" routerLinkActive="active">Carta</a></li>
-        <li><a routerLink="/pedido" routerLinkActive="active">Pedido</a></li>
+        <li>
+          <a routerLink="/pedido" routerLinkActive="active" class="nav-carrito">
+            🛒 Pedido ({{ carrito.cantidad() }}) · {{ carrito.total() | currency }}
+          </a>
+        </li>
         <li><a routerLink="/categorias" routerLinkActive="active">Categorías</a></li>
 
-                @if (auth.tieneRol('Administrador')) {
+        @if (auth.tieneRol('Administrador')) {
           <li><a routerLink="/reporte" routerLinkActive="active">Reporte</a></li>
           <li><a routerLink="/admin/platos" routerLinkActive="active">Administrar platos</a></li>
         }
@@ -30,7 +34,6 @@
         @if (!auth.estaLogueado()) {
           <li><a routerLink="/login" routerLinkActive="active">Iniciar sesión</a></li>
         }
-
       </ul>
     </nav>
 

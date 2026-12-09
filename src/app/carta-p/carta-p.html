@@ -11,8 +11,16 @@
       <p>{{ p.descripcion }}</p>
       <b>{{ p.precio | currency }}</b>
       <p>Categoría: {{ p.categoria }}</p>
+      <button
+        type="button"
+        [disabled]="!p.disponible"
+        (click)="carrito.agregar(p)">
+        {{ p.disponible ? 'Agregar al pedido' : 'No disponible' }}
+      </button>
     </article>
   } @empty {
     <p>Cargando el menú…</p>
   }
 </section>
+
+<button type="button" routerLink="/">Inicio</button>

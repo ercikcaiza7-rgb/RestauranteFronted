@@ -1,12 +1,14 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router'; // <-- Agregada la 'r' al final
+import { Component, inject } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { Carrito } from '../services/carrito';
 
 @Component({
-  imports: [RouterLink], // <-- Agregado aquí para poder usarlo en el HTML
   selector: 'app-pedido',
-  styleUrl: './pedido.css',
+  imports: [CurrencyPipe, RouterLink],
   templateUrl: './pedido.html',
+  styleUrl: './pedido.css',
 })
 export class Pedido {
-  readonly title = 'Pedido works!';
+  carrito = inject(Carrito);
 }

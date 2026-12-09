@@ -1,2 +1,71 @@
-<p>pedido works!</p>
-<button type="button" routerLink="/">Inicio</button>
+<section class="pedido-wrapper">
+  <div class="pedido-card">
+    <header class="pedido-header">
+      <div>
+        <span class="eyebrow">Resumen de orden</span>
+        <h1>Tu pedido</h1>
+      </div>
+      @if (carrito.items().length > 0) {
+        <span class="badge-items">{{ carrito.cantidad() }} {{ carrito.cantidad() === 1 ? 'plato' : 'platos' }}</span>
+      }
+    </header>
+
+    @if (carrito.items().length === 0) {
+      <div class="estado-vacio">
+        <p class="vacio-titulo">Tu pedido está vacío</p>
+        <p class="vacio-sub">Explora nuestra carta y agrega tus platos favoritos.</p>
+        <div class="acciones-vacio">
+          <a routerLink="/carta" class="btn-primario">Ver la carta</a>
+          <a routerLink="/" class="btn-secundario">Volver al inicio</a>
+        </div>
+      </div>
+    } @else {
+      <div class="tabla-responsive">
+        <table class="tabla-pedido">
+          <thead>
+            <tr>
+              <th>Plato</th>
+              <th class="centro">Cantidad</th>
+              <th class="derecha">Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (i of carrito.items(); track i.plato.id) {
+              <tr>
+                <td class="col-nombre">
+                  <span class="plato-titulo">{{ i.plato.nombre }}</span>
+                  <span class="plato-unitario">{{ i.plato.precio | currency }} c/u</span>
+                </td>
+                <td class="centro">
+                  <div class="control-cant">
+                    <button type="button" class="btn-cant" (click)="carrito.cambiar(i.plato.id, -1)" aria-label="Restar uno">−</button>
+                    <span class="cant-valor">{{ i.cantidad }}</span>
+                    <button type="button" class="btn-cant" (click)="carrito.cambiar(i.plato.id, 1)" aria-label="Sumar uno">+</button>
+                  </div>
+                </td>
+                <td class="derecha col-subtotal">{{ i.plato.precio * i.cantidad | currency }}</td>
+                <td class="derecha">
+                  <button type="button" class="btn-quitar" (click)="carrito.quitar(i.plato.id)">Quitar</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="resumen-total">
+        <span class="total-etiqueta">Total a pagar</span>
+        <span class="total-monto">{{ carrito.total() | currency }}</span>
+      </div>
+
+      <footer class="pedido-footer">
+        <div class="footer-izq">
+          <button type="button" class="btn-peligro" (click)="carrito.vaciar()">Vaciar carrito</button>
+          <a routerLink="/" class="btn-secundario">Inicio</a>
+        </div>
+        <a routerLink="/carta" class="btn-primario">+ Seguir pidiendo</a>
+      </footer>
+    }
+  </div>
+</section>

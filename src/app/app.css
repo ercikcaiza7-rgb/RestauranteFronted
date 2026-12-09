@@ -111,6 +111,23 @@
   color: var(--color-primary);
 }
 
+.nav-list a.nav-carrito {
+  gap: 0.4rem;
+  border: 1px solid #c6ddd0;
+  background: var(--color-active-bg);
+  color: var(--color-primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nav-list a.nav-carrito:hover,
+.nav-list a.nav-carrito.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+
 .nav-list a:focus-visible,
 .brand:focus-visible,
 .logout-button:focus-visible {
