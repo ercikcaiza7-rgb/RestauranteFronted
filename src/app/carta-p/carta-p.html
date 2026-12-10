@@ -1,26 +1,40 @@
-<h1>Menú del restaurante</h1>
+<main class="carta-page">
+  <header class="carta-header">
+    <div>
+      <span class="eyebrow">Sabores de temporada</span>
+      <h1>Menú del restaurante</h1>
+      <p>Elige tus platos favoritos y armá una experiencia inolvidable.</p>
+    </div>
+    <a routerLink="/categorias" class="link-categorias">Ver categorías</a>
+  </header>
 
-<div class="acciones-superiores">
-  <a routerLink="/categorias">Ver categorías</a>
-</div>
+  <section class="plato-grid" aria-label="Carta de platos">
+    @for (p of platos(); track p.id; let i = $index) {
+      <article class="plato-card">
+        <div class="plato-imagen">
+          <img [src]="fotoPlato(p, i)" [alt]="p.nombre" loading="lazy" />
+          <span class="categoria">{{ p.categoria }}</span>
+        </div>
+        <div class="plato-contenido">
+          <div>
+            <h2>{{ p.nombre }}</h2>
+            <p class="descripcion">{{ p.descripcion }}</p>
+          </div>
+          <div class="plato-footer">
+            <strong>{{ p.precio | currency }}</strong>
+            <button
+              type="button"
+              [disabled]="!p.disponible"
+              (click)="intentarAgregar(p)">
+              {{ p.disponible ? 'Agregar al pedido' : 'No disponible' }}
+            </button>
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <p class="estado-menu">Cargando el menú…</p>
+    }
+  </section>
 
-<section class="menu">
-  @for (p of platos(); track p.id) {
-    <article class="plato">
-      <h2>{{ p.nombre }}</h2>
-      <p>{{ p.descripcion }}</p>
-      <b>{{ p.precio | currency }}</b>
-      <p>Categoría: {{ p.categoria }}</p>
-      <button
-        type="button"
-        [disabled]="!p.disponible"
-        (click)="carrito.agregar(p)">
-        {{ p.disponible ? 'Agregar al pedido' : 'No disponible' }}
-      </button>
-    </article>
-  } @empty {
-    <p>Cargando el menú…</p>
-  }
-</section>
-
-<button type="button" routerLink="/">Inicio</button>
+  <a routerLink="/" class="btn-inicio">Volver al inicio</a>
+</main>

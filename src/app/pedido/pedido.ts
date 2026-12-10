@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
@@ -15,7 +15,7 @@ interface MesaItem {
 @Component({
   selector: 'app-pedido',
   standalone: true,
-  imports: [CurrencyPipe, RouterLink, FormsModule],
+  imports: [CurrencyPipe, DatePipe, RouterLink, FormsModule],
   templateUrl: './pedido.html',
   styleUrl: './pedido.css',
 })
@@ -28,6 +28,10 @@ export class Pedido implements OnInit {
 
   mesas = signal<MesaItem[]>([]);
   mesaId = signal<number>(0);
+  modalidad = signal<'mesa' | 'domicilio'>('mesa');
+  direccion = signal('');
+  telefono = signal('');
+  referencia = signal('');
   enviando = signal(false);
   error = signal('');
   pedidoConfirmadoId = signal<number | null>(null);
@@ -52,7 +56,12 @@ export class Pedido implements OnInit {
       return;
     }
 
-    if (this.mesaId() <= 0) {
+    if (this.modalidad() === 'domicilio') {
+      if (!this.direccion().trim() || !this.telefono().trim()) {
+        this.error.set('La dirección y el teléfono son obligatorios.');
+        return;
+      }
+    } else if (this.mesaId() <= 0) {
       this.error.set('Por favor selecciona una mesa.');
       return;
     }
@@ -60,8 +69,18 @@ export class Pedido implements OnInit {
     this.enviando.set(true);
     this.error.set('');
 
+    const mesaParaPedido =
+      this.modalidad() === 'domicilio'
+        ? this.mesas()[0]?.id || 1
+        : Number(this.mesaId());
+
+    const detalleEntrega =
+      this.modalidad() === 'domicilio'
+        ? `Dirección: ${this.direccion().trim()} | Teléfono: ${this.telefono().trim()}${this.referencia().trim() ? ` | Referencia: ${this.referencia().trim()}` : ''}`
+        : `Mesa #${this.mesas().find((mesa) => mesa.id === this.mesaId())?.numero ?? this.mesaId()}`;
+
     const payload = {
-      mesaId: Number(this.mesaId()),
+      mesaId: mesaParaPedido,
       items: this.carrito.items().map((i) => ({
         platoId: i.plato.id,
         cantidad: i.cantidad,
@@ -72,7 +91,11 @@ export class Pedido implements OnInit {
       next: (res) => {
         this.enviando.set(false);
         this.pedidoConfirmadoId.set(res.id);
-        this.carrito.vaciar();
+        this.carrito.guardarEnHistorial({
+          id: res.id,
+          modalidad: this.modalidad(),
+          detalleEntrega,
+        });
       },
       error: (err) => {
         this.enviando.set(false);

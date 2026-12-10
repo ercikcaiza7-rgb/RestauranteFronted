@@ -20,7 +20,7 @@ export const routes: Routes = [
   { path: 'pedido', component: Pedido },
   { path: 'categorias', component: Categorias },
   { path: 'login', component: Login },
-   { path: 'registro', component: Registro },
+  { path: 'registro', component: Registro },
 
   // Ruta /panel pedida en la rúbrica
   {
@@ -82,4 +82,7 @@ export const routes: Routes = [
     canActivate: [authGuard, rolGuard],
     data: { roles: ['Administrador'] },
   },
+
+  // Siempre al final: cualquier ruta que no exista vuelve al inicio
+  { path: '**', redirectTo: '' },
 ];

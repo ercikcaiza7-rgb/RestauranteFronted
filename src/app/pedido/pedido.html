@@ -73,46 +73,99 @@
       }
 
       @if (!auth.estaLogueado()) {
-        <div style="margin: 1rem 0; padding: 1rem; border-radius: 8px; background: #fef3c7; color: #92400e;">
-          <p style="margin: 0 0 0.75rem 0; font-weight: 600;">
-            Inicia sesión o regístrate para confirmar tu pedido.
-          </p>
-          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-            <a routerLink="/login" [queryParams]="{ returnUrl: '/pedido' }" class="btn-primario">
-              Iniciar sesión
-            </a>
-            <a routerLink="/registro" [queryParams]="{ returnUrl: '/pedido' }" class="btn-secundario">
-              Registrarme como cliente
-            </a>
+        <div class="aviso-login">
+          <p>Inicia sesión o regístrate para confirmar tu pedido.</p>
+          <div class="acciones-login">
+            <a routerLink="/login" [queryParams]="{ returnUrl: '/pedido' }" class="btn-primario">Iniciar sesión</a>
+            <a routerLink="/registro" [queryParams]="{ returnUrl: '/pedido' }" class="btn-secundario">Registrarme como cliente</a>
           </div>
         </div>
       } @else {
-        <div style="margin: 1rem 0; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-          <label for="mesaSelect" style="font-weight: 600;">Selecciona tu mesa:</label>
-          <select
-            id="mesaSelect"
-            [ngModel]="mesaId()"
-            (ngModelChange)="mesaId.set(+$event)"
-            style="padding: 0.5rem 0.75rem; border-radius: 6px; border: 1px solid #cbd5e1;"
-          >
-            @for (m of mesas(); track m.id) {
-              <option [value]="m.id">Mesa #{{ m.numero }} (Cap. {{ m.capacidad }})</option>
-            }
-          </select>
-        </div>
+        <section class="entrega">
+          <h2>¿Cómo quieres recibir tu pedido?</h2>
+          <div class="opciones-entrega">
+            <label>
+              <input
+                type="radio"
+                name="modalidad"
+                value="mesa"
+                [ngModel]="modalidad()"
+                (ngModelChange)="modalidad.set($event)"
+              />
+              <span>En restaurante (Mesa)</span>
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="modalidad"
+                value="domicilio"
+                [ngModel]="modalidad()"
+                (ngModelChange)="modalidad.set($event)"
+              />
+              <span>Envío a domicilio</span>
+            </label>
+          </div>
+
+          @if (modalidad() === 'mesa') {
+            <div class="campo-mesa">
+              <label for="mesaSelect">Selecciona tu mesa</label>
+              <select
+                id="mesaSelect"
+                [ngModel]="mesaId()"
+                (ngModelChange)="mesaId.set(+$event)"
+              >
+                @for (m of mesas(); track m.id) {
+                  <option [value]="m.id">Mesa #{{ m.numero }} (Cap. {{ m.capacidad }})</option>
+                }
+              </select>
+            </div>
+          } @else {
+            <div class="campos-domicilio">
+              <label>
+                Dirección exacta
+                <input
+                  type="text"
+                  required
+                  [ngModel]="direccion()"
+                  (ngModelChange)="direccion.set($event)"
+                  placeholder="Calle, número y sector"
+                />
+              </label>
+              <label>
+                Teléfono
+                <input
+                  type="tel"
+                  required
+                  [ngModel]="telefono()"
+                  (ngModelChange)="telefono.set($event)"
+                  placeholder="Número de contacto"
+                />
+              </label>
+              <label class="campo-completo">
+                Referencia
+                <input
+                  type="text"
+                  [ngModel]="referencia()"
+                  (ngModelChange)="referencia.set($event)"
+                  placeholder="Ej. edificio, color de casa, punto de referencia"
+                />
+              </label>
+            </div>
+          }
+        </section>
       }
 
-      <footer class="pedido-footer" style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+      <footer class="pedido-footer">
         <div class="footer-izq">
           <button type="button" class="btn-peligro" (click)="carrito.vaciar()">Vaciar carrito</button>
         </div>
-        <div class="footer-der" style="display: flex; gap: 0.75rem;">
+        <div class="footer-der">
           <a routerLink="/carta" class="btn-secundario">Seguir agregando</a>
           @if (auth.estaLogueado()) {
             <button
               type="button"
               class="btn-primario"
-              [disabled]="enviando() || mesas().length === 0"
+              [disabled]="enviando() || (modalidad() === 'mesa' && mesas().length === 0)"
               (click)="confirmarPedido()"
             >
               {{ enviando() ? 'Enviando pedido...' : 'Confirmar pedido' }}
@@ -122,4 +175,31 @@
       </footer>
     }
   </div>
+
+  @if (auth.estaLogueado() && carrito.historial().length > 0) {
+    <section class="historial">
+      <header>
+        <span class="eyebrow">Tu cuenta</span>
+        <h2>Mis pedidos anteriores</h2>
+      </header>
+
+      @for (pedido of carrito.historial(); track pedido.id) {
+        <article class="pedido-historial">
+          <div class="historial-cabecera">
+            <div>
+              <strong>{{ pedido.modalidad === 'domicilio' ? 'Envío a domicilio' : 'En restaurante' }}</strong>
+              <span>{{ pedido.fecha | date:'short' }}</span>
+            </div>
+            <b>{{ pedido.total | currency }}</b>
+          </div>
+          <p class="detalle-entrega">{{ pedido.detalleEntrega }}</p>
+          <ul>
+            @for (item of pedido.items; track item.plato.id) {
+              <li>{{ item.cantidad }} × {{ item.plato.nombre }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </section>
+  }
 </section>
