@@ -8,8 +8,36 @@
     <a routerLink="/categorias" class="link-categorias">Ver categorías</a>
   </header>
 
+  @if (carrito.mesaSeleccionada(); as mesa) {
+    <p class="mesa-asignada" role="status">Mesa #{{ mesa }} asignada desde QR</p>
+  }
+
+  <section class="filtros" aria-label="Filtros del menú">
+    <label>
+      Buscar plato
+      <input
+        type="search"
+        placeholder="Nombre o descripción"
+        [ngModel]="busqueda()"
+        (ngModelChange)="busqueda.set($event)"
+      />
+    </label>
+    <label>
+      Categoría
+      <select
+        [ngModel]="categoriaFiltro()"
+        (ngModelChange)="categoriaFiltro.set($event)"
+      >
+        <option value="Todas">Todas</option>
+        @for (categoria of categorias(); track categoria.id) {
+          <option [value]="categoria.nombre">{{ categoria.nombre }}</option>
+        }
+      </select>
+    </label>
+  </section>
+
   <section class="plato-grid" aria-label="Carta de platos">
-    @for (p of platos(); track p.id; let i = $index) {
+    @for (p of platosFiltrados(); track p.id; let i = $index) {
       <article class="plato-card">
         <div class="plato-imagen">
           <img [src]="fotoPlato(p, i)" [alt]="p.nombre" loading="lazy" />
@@ -22,19 +50,59 @@
           </div>
           <div class="plato-footer">
             <strong>{{ p.precio | currency }}</strong>
-            <button
-              type="button"
-              [disabled]="!p.disponible"
-              (click)="intentarAgregar(p)">
-              {{ p.disponible ? 'Agregar al pedido' : 'No disponible' }}
-            </button>
+            <div class="acciones-plato">
+              <button type="button" class="btn-detalle" (click)="abrirDetalle(p, i)">Ver detalle</button>
+              <button
+                type="button"
+                [disabled]="!p.disponible"
+                (click)="intentarAgregar(p)">
+                {{ p.disponible ? 'Agregar al pedido' : 'No disponible' }}
+              </button>
+            </div>
           </div>
         </div>
       </article>
     } @empty {
-      <p class="estado-menu">Cargando el menú…</p>
+      <p class="estado-menu">No hay platos que coincidan con los filtros.</p>
     }
   </section>
 
   <a routerLink="/" class="btn-inicio">Volver al inicio</a>
+
+  @if (detalle(); as plato) {
+    <div class="modal-backdrop" (click)="cerrarDetalle()">
+      <section
+        class="modal-detalle"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="detalle-titulo"
+        (click)="$event.stopPropagation()"
+      >
+        <button type="button" class="btn-cerrar" aria-label="Cerrar detalle" (click)="cerrarDetalle()">×</button>
+        <img
+          [src]="fotoPlato(plato, detalleIndice())"
+          [alt]="plato.nombre"
+          class="detalle-imagen"
+        />
+        <div class="detalle-contenido">
+          <span class="detalle-categoria">{{ plato.categoria }}</span>
+          <h2 id="detalle-titulo">{{ plato.nombre }}</h2>
+          <p class="detalle-descripcion">{{ plato.descripcion }}</p>
+          <div class="detalle-meta">
+            <strong>{{ plato.precio | currency }}</strong>
+            <span [class.no-disponible]="!plato.disponible">
+              {{ plato.disponible ? 'Disponible' : 'No disponible' }}
+            </span>
+          </div>
+          <button
+            type="button"
+            [disabled]="!plato.disponible"
+            (click)="intentarAgregar(plato)"
+          >
+            {{ plato.disponible ? 'Agregar al pedido' : 'No disponible' }}
+          </button>
+        </div>
+      </section>
+    </div>
+  }
 </main>

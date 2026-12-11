@@ -13,6 +13,8 @@ import { rolGuard } from './guards/rol.guard';
 import { authGuard } from './guards/auth.guard';
 import { AdminPlatos } from './pages/admin-platos/admin-platos';
 import { Registro } from './registro/registro';
+import { AdminMesas } from './pages/admin-mesas/admin-mesas';
+import { AdminCategorias } from './pages/admin-categorias/admin-categorias';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -79,6 +81,18 @@ export const routes: Routes = [
   {
     path: 'admin/platos/:id',
     component: PlatoForm,
+    canActivate: [authGuard, rolGuard],
+    data: { roles: ['Administrador'] },
+  },
+  {
+    path: 'admin/mesas',
+    component: AdminMesas,
+    canActivate: [authGuard, rolGuard],
+    data: { roles: ['Administrador'] },
+  },
+  {
+    path: 'admin/categorias',
+    component: AdminCategorias,
     canActivate: [authGuard, rolGuard],
     data: { roles: ['Administrador'] },
   },

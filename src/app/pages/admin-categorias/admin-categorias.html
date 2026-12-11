@@ -1,0 +1,86 @@
+<section class="admin-wrapper">
+  <div class="admin-container">
+    <header class="admin-header">
+      <div>
+        <span class="eyebrow">Administración de carta</span>
+        <h1 class="titulo-principal">Categorías</h1>
+        <p class="subtitulo">Crea, edita y elimina las categorías del menú.</p>
+      </div>
+    </header>
+
+    @if (error()) {
+      <div class="alerta-error" role="alert">{{ error() }}</div>
+    }
+    @if (mensajeExito()) {
+      <div class="alerta-exito" role="status">{{ mensajeExito() }}</div>
+    }
+
+    <section class="form-card" aria-labelledby="form-categoria">
+      <h2 id="form-categoria">
+        {{ categoriaEditando() ? 'Editar categoría' : 'Crear categoría' }}
+      </h2>
+      <div class="form-grid">
+        <label>
+          Nombre
+          <input
+            type="text"
+            maxlength="100"
+            [ngModel]="nombre()"
+            (ngModelChange)="nombre.set($event)"
+            placeholder="Ej. Entradas"
+          />
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn-agregar" [disabled]="guardando()" (click)="guardar()">
+            {{ guardando() ? 'Guardando...' : categoriaEditando() ? 'Guardar cambios' : 'Crear categoría' }}
+          </button>
+          @if (categoriaEditando()) {
+            <button type="button" class="btn-secundario" (click)="cancelarEdicion()">Cancelar</button>
+          }
+        </div>
+      </div>
+    </section>
+
+    @if (categoriaAEliminar(); as categoria) {
+      <div class="confirmacion-card" role="dialog" aria-label="Confirmar eliminación">
+        <p>
+          ¿Eliminar la categoría <strong>{{ categoria.nombre }}</strong>? Esta acción no se puede deshacer.
+        </p>
+        <div class="confirmacion-botones">
+          <button type="button" class="btn-confirmar-si" (click)="confirmarEliminacion()">Sí, eliminar</button>
+          <button type="button" class="btn-confirmar-no" (click)="cancelarEliminacion()">No, cancelar</button>
+        </div>
+      </div>
+    }
+
+    @if (cargando()) {
+      <p class="estado-carga">Cargando categorías...</p>
+    } @else {
+      <div class="tabla-card">
+        <table class="tabla-categorias">
+          <thead>
+            <tr>
+              <th>Categoría</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (categoria of categorias(); track categoria.id) {
+              <tr>
+                <td><strong>{{ categoria.nombre }}</strong></td>
+                <td class="col-acciones">
+                  <button type="button" class="btn-accion-editar" (click)="editar(categoria)">Editar</button>
+                  <button type="button" class="btn-accion-eliminar" (click)="pedirConfirmacion(categoria)">
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="2" class="vacio">No hay categorías registradas.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

@@ -3,12 +3,13 @@ import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { tap } from 'rxjs';
 import { LoginRespuesta } from '../models/auth';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthApi {
   private http = inject(HttpClient);
   private platformId = inject(PLATFORM_ID);
-  private urlAuth = 'http://localhost:5218/auth';
+  private urlAuth = `${environment.apiUrl}/auth`;
 
   usuarioActual = signal<LoginRespuesta['usuario'] | null>(this.leerUsuario());
 

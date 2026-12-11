@@ -1,11 +1,12 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { ReporteDia } from '../models/reporte';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class ReporteApi {
   private http = inject(HttpClient);
-  private urlReportes = 'http://localhost:5218/reportes';
+  private urlReportes = `${environment.apiUrl}/reportes`;
 
   obtenerReporteDia(fecha?: string) {
     let params = new HttpParams();

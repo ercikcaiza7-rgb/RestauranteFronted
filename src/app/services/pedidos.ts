@@ -1,11 +1,12 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Pedido } from '../models/pedido';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class Pedidos {
   private http = inject(HttpClient);
-  private url = 'http://localhost:5218/pedidos'; // <-- Ajustado a tu puerto 5218
+  private url = `${environment.apiUrl}/pedidos`;
 
   // Política "Personal": el interceptor pone el token
   activos() {

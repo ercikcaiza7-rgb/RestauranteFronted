@@ -3,16 +3,35 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { catchError, throwError } from 'rxjs';
 import { Plato } from '../models/plato';
 import { Categoria } from '../models/categoria';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class MenuApi {
   private http = inject(HttpClient);
-  private urlPlatos = 'http://localhost:5218/platos';
-  private urlCategorias = 'http://localhost:5218/categorias';
+  private urlPlatos = `${environment.apiUrl}/platos`;
+  private urlCategorias = `${environment.apiUrl}/categorias`;
 
   // --- Categorías ---
   categorias() {
     return this.http.get<Categoria[]>(this.urlCategorias).pipe(
+      catchError((err) => this.manejarError(err))
+    );
+  }
+
+  crearCategoria(categoria: Omit<Categoria, 'id'>) {
+    return this.http.post<Categoria>(this.urlCategorias, categoria).pipe(
+      catchError((err) => this.manejarError(err))
+    );
+  }
+
+  actualizarCategoria(id: number, categoria: Omit<Categoria, 'id'>) {
+    return this.http.put<Categoria>(`${this.urlCategorias}/${id}`, categoria).pipe(
+      catchError((err) => this.manejarError(err))
+    );
+  }
+
+  eliminarCategoria(id: number) {
+    return this.http.delete<void>(`${this.urlCategorias}/${id}`).pipe(
       catchError((err) => this.manejarError(err))
     );
   }

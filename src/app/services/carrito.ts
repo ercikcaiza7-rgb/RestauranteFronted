@@ -1,4 +1,5 @@
-import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { Injectable, PLATFORM_ID, computed, effect, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { ItemCarrito } from '../models/carrito';
 import { Plato } from '../models/plato';
 import { AuthApi } from './auth-api';
@@ -15,15 +16,28 @@ export interface PedidoHistorial {
 @Injectable({ providedIn: 'root' })
 export class Carrito {
   private auth = inject(AuthApi);
+  private platformId = inject(PLATFORM_ID);
   private correoActual = signal<string | null>(null);
 
   items = signal<ItemCarrito[]>([]);
   historial = signal<PedidoHistorial[]>([]);
+  mesaSeleccionada = signal<number | null>(this.leerMesaSeleccionada());
 
   cantidad = computed(() => this.items().reduce((suma, i) => suma + i.cantidad, 0));
   total = computed(() => this.items().reduce((suma, i) => suma + i.plato.precio * i.cantidad, 0));
 
   constructor() {
+    effect(() => {
+      const mesa = this.mesaSeleccionada();
+      if (!isPlatformBrowser(this.platformId)) return;
+
+      if (mesa === null) {
+        localStorage.removeItem('mesaSeleccionada');
+      } else {
+        localStorage.setItem('mesaSeleccionada', String(mesa));
+      }
+    });
+
     effect(() => {
       const usuario = this.auth.usuarioActual();
 
@@ -106,5 +120,13 @@ export class Carrito {
 
     this.historial.update((lista) => [pedido, ...lista]);
     this.vaciar();
+  }
+
+  private leerMesaSeleccionada(): number | null {
+    if (!isPlatformBrowser(this.platformId)) return null;
+
+    const raw = localStorage.getItem('mesaSeleccionada');
+    const mesa = Number(raw);
+    return raw && Number.isInteger(mesa) && mesa > 0 ? mesa : null;
   }
 }

@@ -1,14 +1,15 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Component, computed, inject, signal } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MenuApi } from '../services/menu-api';
 import { Carrito } from '../services/carrito';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AuthApi } from '../services/auth-api';
 import { Plato } from '../models/plato';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [RouterLink, CurrencyPipe],
+  imports: [RouterLink, CurrencyPipe, FormsModule],
   selector: 'app-carta-p',
   styleUrl: './carta-p.css',
   templateUrl: './carta-p.html',
@@ -17,10 +18,31 @@ export class CartaP {
   private api = inject(MenuApi);
   private auth = inject(AuthApi);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   carrito = inject(Carrito);
 
   platos = toSignal(this.api.listar(), { initialValue: [] });
   categorias = toSignal(this.api.categorias(), { initialValue: [] });
+  busqueda = signal('');
+  categoriaFiltro = signal('Todas');
+  detalle = signal<Plato | null>(null);
+  detalleIndice = signal(0);
+
+  platosFiltrados = computed(() => {
+    const texto = this.busqueda().trim().toLowerCase();
+    const categoria = this.categoriaFiltro();
+
+    return this.platos().filter((plato) => {
+      const coincideTexto =
+        !texto ||
+        plato.nombre.toLowerCase().includes(texto) ||
+        plato.descripcion.toLowerCase().includes(texto);
+      const coincideCategoria =
+        categoria === 'Todas' || plato.categoria === categoria;
+
+      return coincideTexto && coincideCategoria;
+    });
+  });
 
   private fotos = [
     'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=85',
@@ -31,12 +53,28 @@ export class CartaP {
     'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=85',
   ];
 
+  constructor() {
+    const mesa = Number(this.route.snapshot.queryParamMap.get('mesa'));
+    if (Number.isInteger(mesa) && mesa > 0) {
+      this.carrito.mesaSeleccionada.set(mesa);
+    }
+  }
+
   fotoPlato(plato: Plato, indice: number): string {
     const hashCategoria = [...plato.categoria].reduce(
       (hash, letra) => hash + letra.charCodeAt(0),
       0
     );
     return this.fotos[(indice + hashCategoria) % this.fotos.length];
+  }
+
+  abrirDetalle(plato: Plato, indice: number) {
+    this.detalleIndice.set(indice);
+    this.detalle.set(plato);
+  }
+
+  cerrarDetalle() {
+    this.detalle.set(null);
   }
 
   intentarAgregar(plato: Plato) {

@@ -1,0 +1,94 @@
+<section class="admin-wrapper">
+  <div class="admin-container">
+    <header class="admin-header">
+      <div>
+        <span class="eyebrow">Administración del restaurante</span>
+        <h1 class="titulo-principal">Mesas y QR</h1>
+        <p class="subtitulo">Crea mesas, elimina registros y descarga sus códigos QR.</p>
+      </div>
+    </header>
+
+    @if (error()) {
+      <div class="alerta-error" role="alert">{{ error() }}</div>
+    }
+    @if (mensajeExito()) {
+      <div class="alerta-exito" role="status">{{ mensajeExito() }}</div>
+    }
+
+    <section class="form-card" aria-labelledby="crear-mesa">
+      <h2 id="crear-mesa">Crear mesa</h2>
+      <div class="form-grid">
+        <label>
+          Número
+          <input type="number" min="1" step="1" [ngModel]="numero()" (ngModelChange)="numero.set(+$event)" />
+        </label>
+        <label>
+          Capacidad
+          <input type="number" min="1" step="1" [ngModel]="capacidad()" (ngModelChange)="capacidad.set(+$event)" />
+        </label>
+        <button type="button" class="btn-agregar" [disabled]="creando()" (click)="crear()">
+          {{ creando() ? 'Creando...' : 'Crear mesa' }}
+        </button>
+      </div>
+    </section>
+
+    @if (mesaAEliminar(); as mesa) {
+      <div class="confirmacion-card" role="dialog" aria-label="Confirmar eliminación">
+        <p>¿Eliminar la mesa <strong>#{{ mesa.numero }}</strong>? Esta acción no se puede deshacer.</p>
+        <div class="confirmacion-botones">
+          <button type="button" class="btn-confirmar-si" (click)="confirmarEliminacion()">Sí, eliminar</button>
+          <button type="button" class="btn-confirmar-no" (click)="cancelarEliminacion()">No, cancelar</button>
+        </div>
+      </div>
+    }
+
+    @if (cargando()) {
+      <p class="estado-carga">Cargando mesas...</p>
+    } @else {
+      <div class="tabla-card">
+        <table class="tabla-mesas">
+          <thead>
+            <tr>
+              <th>Mesa</th>
+              <th>Capacidad</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (mesa of mesas(); track mesa.id) {
+              <tr>
+                <td><strong>Mesa #{{ mesa.numero }}</strong></td>
+                <td>{{ mesa.capacidad }} personas</td>
+                <td class="col-acciones">
+                  <button type="button" class="btn-accion-editar" [disabled]="qrCargando()" (click)="verQr(mesa)">
+                    Ver QR
+                  </button>
+                  <button type="button" class="btn-accion-eliminar" (click)="pedirConfirmacion(mesa)">
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="3" class="vacio">No hay mesas registradas.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    @if (mesaQr(); as mesa) {
+      <section class="qr-card" aria-label="Código QR de la mesa">
+        <div>
+          <span class="eyebrow">Código QR</span>
+          <h2>Mesa #{{ mesa.numero }}</h2>
+          <p>Escanea este código para asignar la mesa al pedido.</p>
+        </div>
+        <img [src]="qrUrl()" alt="Código QR de la mesa {{ mesa.numero }}" />
+        <div class="qr-actions">
+          <a [href]="qrUrl()" [download]="'mesa-' + mesa.numero + '-qr.png'" class="btn-agregar">Descargar PNG</a>
+          <button type="button" class="btn-secundario" (click)="imprimirQr()">Imprimir</button>
+        </div>
+      </section>
+    }
+  </div>
+</section>

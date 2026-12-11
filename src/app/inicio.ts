@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AuthApi } from './services/auth-api';
 import { Carrito } from './services/carrito';
 
@@ -189,4 +189,12 @@ import { Carrito } from './services/carrito';
 export class Inicio {
   auth = inject(AuthApi);
   carrito = inject(Carrito);
+  private route = inject(ActivatedRoute);
+
+  constructor() {
+    const mesa = Number(this.route.snapshot.queryParamMap.get('mesa'));
+    if (Number.isInteger(mesa) && mesa > 0) {
+      this.carrito.mesaSeleccionada.set(mesa);
+    }
+  }
 }

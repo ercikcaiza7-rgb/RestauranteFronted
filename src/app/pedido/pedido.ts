@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 import { Carrito } from '../services/carrito';
 import { AuthApi } from '../services/auth-api';
+import { environment } from '../../environments/environment';
 
 interface MesaItem {
   id: number;
@@ -24,7 +25,7 @@ export class Pedido implements OnInit {
   auth = inject(AuthApi);
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:5218';
+  private apiUrl = environment.apiUrl;
 
   mesas = signal<MesaItem[]>([]);
   mesaId = signal<number>(0);
@@ -40,9 +41,9 @@ export class Pedido implements OnInit {
     this.http.get<MesaItem[]>(`${this.apiUrl}/mesas`).subscribe({
       next: (lista) => {
         this.mesas.set(lista);
-        if (lista.length > 0) {
-          this.mesaId.set(lista[0].id);
-        }
+        const mesaSeleccionada = this.carrito.mesaSeleccionada();
+        const mesaAsignada = lista.find((mesa) => mesa.numero === mesaSeleccionada);
+        this.mesaId.set(mesaAsignada?.id ?? lista[0]?.id ?? 0);
       },
       error: () => {
         this.error.set('No se pudieron cargar las mesas disponibles.');
