@@ -19,6 +19,7 @@ export class Login {
   password = '';
   cargando = signal(false);
   error = signal('');
+  mostrarPassword = signal(false);
 
   get returnUrl(): string | null {
     return this.route.snapshot.queryParamMap.get('returnUrl');

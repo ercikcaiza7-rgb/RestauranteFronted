@@ -8,7 +8,7 @@ import { AuthApi } from '../services/auth-api';
   standalone: true,
   imports: [FormsModule, RouterLink],
   templateUrl: './registro.html',
-  styleUrl: '../login/login.css',
+  styleUrl: './registro.css',
 })
 export class Registro {
   private auth = inject(AuthApi);
@@ -20,6 +20,7 @@ export class Registro {
   password = '';
   cargando = signal(false);
   error = signal('');
+  mostrarPassword = signal(false);
 
   get returnUrl(): string | null {
     return this.route.snapshot.queryParamMap.get('returnUrl');
