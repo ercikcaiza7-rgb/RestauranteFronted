@@ -1,29 +1,118 @@
+:host {
+  display: block;
+  min-height: calc(100vh - 78px);
+}
+
+.auth-shell {
+  display: grid;
+  min-height: calc(100vh - 78px);
+  place-items: center;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  background:
+    linear-gradient(120deg, rgb(32 72 61 / 92%), rgb(32 72 61 / 72%)),
+    url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=85')
+      center / cover;
+}
+
 .login-card {
-  max-width: 380px;
-  margin: 2rem auto;
-  padding: 1.5rem;
-  border: 1px solid #ddd;
-  border-radius: 10px;
+  width: min(440px, 100%);
+  padding: clamp(1.35rem, 5vw, 2.35rem);
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: var(--radius-xl);
+  background: rgb(255 253 248 / 96%);
+  box-shadow: 0 24px 65px rgb(20 34 29 / 30%);
+}
+
+.auth-kicker {
+  color: var(--accent-primary);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.login-card h1 {
+  margin: 0.45rem 0 0.55rem;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 7vw, 3.2rem);
+  line-height: 1;
+}
+
+.auth-copy {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  line-height: 1.55;
 }
 
 .form-field {
+  display: grid;
+  gap: 0.45rem;
   margin-bottom: 1rem;
+}
+
+.form-field label {
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 750;
 }
 
 .form-field input {
   width: 100%;
-  padding: 8px;
+  min-height: 3rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.form-field input:focus-visible {
+  border-color: var(--accent-primary);
+  outline: none;
+  box-shadow: 0 0 0 4px rgb(180 78 42 / 14%);
 }
 
 .error-message {
-  color: #c0392b;
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  border: 1px solid #f2b8ad;
+  border-radius: var(--radius-md);
+  background: #fff2ef;
+  color: #8f2f20;
+  font-weight: 650;
 }
 
 .login-submit {
-  padding: 8px 16px;
+  width: 100%;
+  min-height: 3rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--accent-primary);
+  color: #fff;
   cursor: pointer;
+  font-weight: 750;
+}
+
+.login-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.auth-switch {
+  margin: 1.25rem 0 0.85rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.auth-switch a,
+.back-link {
+  color: var(--accent-primary);
+  font-weight: 750;
 }
 
 .back-link {
-  margin-left: 1rem;
+  display: block;
+  text-align: center;
 }

@@ -1,5 +1,12 @@
-<h1>Cocina</h1>
-<button (click)="cargar()">Actualizar</button>
+<main class="operacion-shell">
+  <header class="operacion-header">
+    <div>
+      <span class="eyebrow">Control de preparación</span>
+      <h1>Panel de cocina</h1>
+      <p>Organiza pedidos por preparar y sigue el avance en tiempo real.</p>
+    </div>
+    <button type="button" class="btn-refresh" (click)="cargar()">Actualizar</button>
+  </header>
 
 @if (error()) {
   <p class="error">{{ error() }}</p>
@@ -36,3 +43,4 @@
     }
   </section>
 </div>
+</main>

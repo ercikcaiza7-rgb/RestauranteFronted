@@ -30,6 +30,7 @@ export class PlatoForm implements OnInit {
     precio:      [0,  [Validators.required, Validators.min(0.01)]],
     categoriaId: [1,  [Validators.required, Validators.min(1)]],
     disponible:  [true],
+    imagen:      [''],
   });
 
   ngOnInit() {

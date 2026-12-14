@@ -23,6 +23,27 @@
         ></textarea>
       </div>
 
+      <div class="campo campo-imagen">
+        <label for="imagen">URL de la imagen</label>
+        <input
+          id="imagen"
+          type="url"
+          formControlName="imagen"
+          placeholder="https://ejemplo.com/foto-del-plato.jpg"
+        />
+        @if (form.controls.imagen.value) {
+          <div class="vista-previa">
+            <img
+              [src]="form.controls.imagen.value"
+              alt="Vista previa del plato"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+        } @else {
+          <p class="ayuda-imagen">Pega una URL pública para ver la foto aquí.</p>
+        }
+      </div>
+
       <div class="fila-doble">
         <div class="campo">
           <label for="precio">Precio ($)</label>

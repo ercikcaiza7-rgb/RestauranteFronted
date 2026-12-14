@@ -6,4 +6,5 @@ export interface Plato{
     categoriaId:number;
     disponible: boolean;
     categoria:string;
+    imagen: string;
 }

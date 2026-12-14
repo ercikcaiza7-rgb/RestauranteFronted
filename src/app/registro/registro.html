@@ -1,6 +1,9 @@
-<div class="login-card">
-  <h2>Crear cuenta de cliente</h2>
-  <form (ngSubmit)="registrar()">
+<main class="auth-shell">
+  <section class="login-card">
+    <span class="auth-kicker">Restaurante ITQ</span>
+    <h1>Crea tu cuenta</h1>
+    <p class="auth-copy">Regístrate como cliente para confirmar pedidos y consultar tu historial.</p>
+    <form (ngSubmit)="registrar()">
     <div class="form-field">
       <label for="nombre">Nombre completo:</label><br />
       <input id="nombre" type="text" [(ngModel)]="nombre" name="nombre" required />
@@ -20,7 +23,7 @@
       {{ cargando() ? 'Registrando...' : 'Crear cuenta y continuar' }}
     </button>
 
-    <p style="margin-top: 1rem; font-size: 0.9rem; text-align: center;">
+    <p class="auth-switch">
       ¿Ya tienes cuenta?
       <a [routerLink]="['/login']" [queryParams]="returnUrl ? { returnUrl } : null">
         Inicia sesión
@@ -28,5 +31,6 @@
     </p>
 
     <a routerLink="/" class="back-link">Volver</a>
-  </form>
-</div>
+    </form>
+  </section>
+</main>

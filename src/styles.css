@@ -1,1 +1,70 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg-page: #f7f2e8;
+  --bg-surface: #fffdf8;
+  --bg-soft: #eee5d5;
+  --text-primary: #202620;
+  --text-muted: #657067;
+  --accent-primary: #b44e2a;
+  --accent-hover: #8f3b20;
+  --accent-warm: #d59a45;
+  --accent-forest: #20483d;
+  --border: #ded5c6;
+  --border-strong: #cbbdab;
+  --radius-sm: 0.55rem;
+  --radius-md: 0.85rem;
+  --radius-lg: 1.15rem;
+  --radius-xl: 1.65rem;
+  --shadow-soft: 0 16px 45px rgb(55 43 30 / 10%);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background:
+    radial-gradient(circle at 10% 0%, rgb(213 154 69 / 13%), transparent 32rem),
+    var(--bg-page);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid rgb(180 78 42 / 55%);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #f1bd7f;
+  color: #1d271f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

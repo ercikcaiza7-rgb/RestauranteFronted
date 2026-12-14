@@ -1,5 +1,12 @@
-<h1>Mesero</h1>
-<button (click)="cargar()">Actualizar</button>
+<main class="operacion-shell">
+  <header class="operacion-header">
+    <div>
+      <span class="eyebrow">Servicio en sala</span>
+      <h1>Panel de mesero</h1>
+      <p>Confirma nuevos pedidos y registra las entregas realizadas.</p>
+    </div>
+    <button type="button" class="btn-refresh" (click)="cargar()">Actualizar</button>
+  </header>
 
 @if (error()) {
   <p class="error">{{ error() }}</p>
@@ -36,3 +43,4 @@
     }
   </section>
 </div>
+</main>

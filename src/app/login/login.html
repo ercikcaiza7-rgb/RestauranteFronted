@@ -1,6 +1,9 @@
-<div class="login-card">
-  <h2>Iniciar sesión</h2>
-  <form (ngSubmit)="entrar()">
+<main class="auth-shell">
+  <section class="login-card">
+    <span class="auth-kicker">Restaurante ITQ</span>
+    <h1>Bienvenido de nuevo</h1>
+    <p class="auth-copy">Inicia sesión para gestionar tu pedido y continuar donde lo dejaste.</p>
+    <form (ngSubmit)="entrar()">
     <div class="form-field">
       <label for="correo">Correo:</label><br />
       <input id="correo" type="email" [(ngModel)]="correo" name="correo" required />
@@ -16,7 +19,7 @@
       {{ cargando() ? 'Ingresando...' : 'Entrar' }}
     </button>
 
-    <p style="margin-top: 1rem; font-size: 0.9rem; text-align: center;">
+    <p class="auth-switch">
       ¿No tienes cuenta?
       <a [routerLink]="['/registro']" [queryParams]="returnUrl ? { returnUrl } : null">
         Regístrate como cliente
@@ -24,5 +27,6 @@
     </p>
 
     <a routerLink="/" class="back-link">Volver</a>
-  </form>
-</div>
+    </form>
+  </section>
+</main>

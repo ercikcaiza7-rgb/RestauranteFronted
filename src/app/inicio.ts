@@ -57,8 +57,8 @@ import { Carrito } from './services/carrito';
     :host {
       display: block;
       min-height: 100vh;
-      background: #fafaf9;
-      color: #1c1917;
+      background: var(--bg-page);
+      color: var(--text-primary);
     }
 
     .inicio { min-height: 100vh; }
@@ -77,7 +77,9 @@ import { Carrito } from './services/carrito';
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgb(28 25 23 / 88%), rgb(28 25 23 / 42%));
+      background:
+        linear-gradient(90deg, rgb(24 35 29 / 92%), rgb(24 35 29 / 42%)),
+        linear-gradient(0deg, rgb(180 78 42 / 18%), transparent);
     }
 
     .hero-contenido {
@@ -93,20 +95,21 @@ import { Carrito } from './services/carrito';
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #fdba74;
+      color: #ffd59a;
     }
 
     .hero h1 {
       max-width: 760px;
       margin: 0.65rem 0 1rem;
-      font-size: clamp(2.7rem, 7vw, 5.5rem);
-      line-height: 0.98;
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6.4rem);
+      line-height: 0.92;
     }
 
     .hero p {
       max-width: 650px;
       margin: 0 0 1.75rem;
-      color: #e7e5e4;
+      color: #f5eadb;
       font-size: clamp(1rem, 2vw, 1.2rem);
     }
 
@@ -122,18 +125,18 @@ import { Carrito } from './services/carrito';
       align-items: center;
       justify-content: center;
       padding: 0.85rem 1.2rem;
-      border-radius: 0.75rem;
+      border-radius: var(--radius-md);
       font-weight: 800;
       text-decoration: none;
     }
 
     .btn-primario {
-      background: #c2410c;
+      background: var(--accent-primary);
       color: #ffffff;
     }
 
     .btn-secundario {
-      background: rgb(255 255 255 / 12%);
+      background: rgb(255 255 255 / 14%);
       border: 1px solid rgb(255 255 255 / 55%);
       color: #ffffff;
     }
@@ -147,10 +150,10 @@ import { Carrito } from './services/carrito';
       justify-content: space-between;
       align-items: center;
       gap: 1.5rem;
-      background: #ffffff;
-      border: 1px solid #e7e5e4;
-      border-radius: 1rem;
-      box-shadow: 0 14px 35px rgb(28 25 23 / 8%);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
     }
 
     .bienvenida h2,
@@ -161,16 +164,16 @@ import { Carrito } from './services/carrito';
     .bienvenida p,
     .cta-login p {
       margin: 0;
-      color: #57534e;
+      color: var(--text-muted);
     }
 
     .accesos a,
     .accesos button {
       padding: 0.65rem 0.85rem;
-      border: 1px solid #d6d3d1;
-      border-radius: 0.65rem;
-      background: #fafaf9;
-      color: #1c1917;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      color: var(--text-primary);
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;

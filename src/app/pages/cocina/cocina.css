@@ -1,19 +1,106 @@
-.columnas {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+:host {
+  display: block;
+  min-height: 100vh;
 }
 
-.ticket {
-  border: 1px solid #ccc;
-  padding: 10px;
-  margin-bottom: 8px;
-  border-radius: 6px;
+.operacion-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 3rem) 1.25rem 4rem;
+}
+
+.operacion-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  color: var(--accent-primary);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.operacion-header h1 {
+  margin: 0.35rem 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  line-height: 1;
+}
+
+.operacion-header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.btn-refresh,
+.ticket button {
+  min-height: 2.7rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--accent-forest);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 750;
 }
 
 .error {
-  color: red;
+  padding: 0.85rem 1rem;
+  border: 1px solid #f2b8ad;
+  border-radius: var(--radius-md);
+  background: #fff2ef;
+  color: #8f2f20;
+  font-weight: 650;
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.columnas section {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.columnas h2 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.ticket {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-page);
+}
+
+@media (max-width: 680px) {
+  .operacion-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .columnas {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket {
+    align-items: stretch;
+    flex-direction: column;
+  }
 }

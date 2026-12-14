@@ -61,6 +61,8 @@ export class CartaP {
   }
 
   fotoPlato(plato: Plato, indice: number): string {
+    if (plato.imagen) return plato.imagen;
+
     const hashCategoria = [...plato.categoria].reduce(
       (hash, letra) => hash + letra.charCodeAt(0),
       0
