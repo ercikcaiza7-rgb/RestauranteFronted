@@ -4,9 +4,9 @@
 }
 
 .operacion-shell {
-  max-width: 1180px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: clamp(1.25rem, 4vw, 3rem) 1.25rem 4rem;
+  padding: 0 20px 4rem;
 }
 
 .operacion-header {

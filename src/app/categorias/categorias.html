@@ -1,15 +1,21 @@
-<h1>Categorías del restaurante</h1>
+<main class="categorias-page">
+  <header class="categorias-header">
+    <span class="eyebrow">Nuestro menú</span>
+    <h1>Categorías del restaurante</h1>
+    <p>Explora cada sección de la carta y encuentra tu próximo plato favorito.</p>
+  </header>
 
-<section class="categorias">
-  <ul>
-    @for (c of categorias(); track c.id) {
-      <li>{{ c.nombre }}</li>
+  <section class="categorias-grid" aria-label="Categorías disponibles">
+    @for (c of categorias(); track c.id; let i = $index) {
+      <article class="categoria-card">
+        <span class="categoria-numero">{{ i + 1 | number: '2.0' }}</span>
+        <h2>{{ c.nombre }}</h2>
+        <p>Descubre los platos disponibles en esta categoría.</p>
+        <a routerLink="/carta" class="btn-explorar">Explorar carta</a>
+      </article>
     } @empty {
-      <p>Cargando categorías...</p>
+      <p class="estado-categorias">Cargando categorías...</p>
     }
-  </ul>
-</section>
-
-<!-- Opcional: botón para volver al menú de platos -->
-<a routerLink="/carta">Ver el menú de platos</a>
+  </section>
+</main>
 

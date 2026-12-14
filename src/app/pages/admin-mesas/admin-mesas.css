@@ -4,11 +4,13 @@
 }
 
 .admin-wrapper {
-  padding: clamp(1.25rem, 4vw, 3rem) 1.25rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 4rem;
 }
 
 .admin-container {
-  max-width: 1050px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
@@ -84,14 +86,18 @@
 .btn-confirmar-no,
 .btn-accion-editar,
 .btn-accion-eliminar {
-  min-height: 2.55rem;
-  padding: 0.55rem 0.95rem;
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
   border-radius: var(--radius-md);
   font: inherit;
   font-size: 0.86rem;
   font-weight: 750;
   cursor: pointer;
   text-decoration: none;
+  line-height: 1.2;
 }
 
 .btn-agregar,

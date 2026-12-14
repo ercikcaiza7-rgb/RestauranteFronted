@@ -15,8 +15,14 @@ export class App {
   protected readonly auth = inject(AuthApi);
   carrito = inject(Carrito);
   private readonly router = inject(Router);
+  menuAbierto = signal(false);
+
+  toggleMenu() {
+    this.menuAbierto.update((abierto) => !abierto);
+  }
 
   salir() {
+    this.menuAbierto.set(false);
     this.auth.cerrarSesion();
     this.router.navigate(['/login']);
   }

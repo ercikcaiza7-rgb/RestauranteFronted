@@ -1,0 +1,117 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.categorias-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 4rem;
+}
+
+.categorias-header {
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--accent-primary);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.categorias-header h1 {
+  margin: 0.45rem 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7vw, 4.2rem);
+  line-height: 1;
+}
+
+.categorias-header p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.categorias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 290px));
+  justify-content: center;
+  gap: 24px;
+}
+
+.categoria-card {
+  display: flex;
+  min-height: 250px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-soft);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.categoria-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 52px rgb(55 43 30 / 14%);
+}
+
+.categoria-numero {
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  place-items: center;
+  border-radius: 999px;
+  background: #e6eee8;
+  color: var(--accent-forest);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.categoria-card h2 {
+  margin: 1.25rem 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+}
+
+.categoria-card p {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.btn-explorar {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  background: var(--accent-primary);
+  color: #fff;
+  font-weight: 750;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.estado-categorias {
+  grid-column: 1 / -1;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .categorias-page {
+    padding-inline: 12px;
+  }
+
+  .categorias-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -5,9 +5,11 @@
 
 .auth-shell {
   display: grid;
+  max-width: 1200px;
   min-height: calc(100vh - 78px);
+  margin: 0 auto;
   place-items: center;
-  padding: clamp(1.25rem, 5vw, 4rem);
+  padding: 0 20px;
   background:
     linear-gradient(120deg, rgb(32 72 61 / 92%), rgb(32 72 61 / 72%)),
     url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=85')

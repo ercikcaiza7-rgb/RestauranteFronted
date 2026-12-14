@@ -5,7 +5,21 @@
       <span class="brand-copy">Restaurante <strong>ITQ</strong></span>
     </a>
 
-    <nav class="primary-nav" aria-label="Navegación principal">
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-label="Abrir menú de navegación"
+      [attr.aria-expanded]="menuAbierto()"
+      (click)="toggleMenu()"
+    >
+      ☰
+    </button>
+
+    <nav
+      class="primary-nav"
+      [class.menu-abierto]="menuAbierto()"
+      aria-label="Navegación principal"
+    >
       <ul class="nav-list">
         <li>
           <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
@@ -20,17 +34,25 @@
         </li>
         <li><a routerLink="/categorias" routerLinkActive="active">Categorías</a></li>
 
-        @if (auth.tieneRol('Administrador')) {
-          <li><a routerLink="/reporte" routerLinkActive="active">Reporte</a></li>
-          <li><a routerLink="/admin/platos" routerLinkActive="active">Administrar platos</a></li>
-          <li><a routerLink="/admin/categorias" routerLinkActive="active">Administrar categorías</a></li>
-          <li><a routerLink="/admin/mesas" routerLinkActive="active">Mesas y QR</a></li>
-        }
         @if (auth.tieneRol('Mesero', 'Administrador')) {
           <li><a routerLink="/mesero" routerLinkActive="active">Mesero</a></li>
         }
         @if (auth.tieneRol('Cocina', 'Administrador')) {
           <li><a routerLink="/cocina" routerLinkActive="active">Cocina</a></li>
+        }
+
+        @if (auth.tieneRol('Administrador')) {
+          <li class="admin-menu">
+            <details>
+              <summary>Administración <span aria-hidden="true">▾</span></summary>
+              <div class="admin-submenu">
+                <a routerLink="/admin/platos" routerLinkActive="active">Administrar platos</a>
+                <a routerLink="/admin/categorias" routerLinkActive="active">Administrar categorías</a>
+                <a routerLink="/admin/mesas" routerLinkActive="active">Mesas y QR</a>
+                <a routerLink="/reporte" routerLinkActive="active">Reporte del día</a>
+              </div>
+            </details>
+          </li>
         }
 
         @if (!auth.estaLogueado()) {

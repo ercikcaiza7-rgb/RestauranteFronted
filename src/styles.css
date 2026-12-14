@@ -34,6 +34,27 @@ body {
     var(--bg-page);
 }
 
+main,
+h1,
+h2,
+section[id] {
+  scroll-margin-top: 68px;
+}
+
+button,
+.btn,
+a.btn,
+[class^="btn-"],
+[class*=" btn-"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 42px !important;
+  padding: 0 18px !important;
+  text-decoration: none !important;
+  line-height: 1.2 !important;
+}
+
 button,
 input,
 textarea,

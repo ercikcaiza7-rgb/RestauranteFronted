@@ -61,7 +61,12 @@ import { Carrito } from './services/carrito';
       color: var(--text-primary);
     }
 
-    .inicio { min-height: 100vh; }
+    .inicio {
+      max-width: 1200px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
     .hero {
       position: relative;
@@ -180,6 +185,10 @@ import { Carrito } from './services/carrito';
     }
 
     @media (max-width: 700px) {
+      .inicio {
+        padding: 0 12px;
+      }
+
       .hero { min-height: 68vh; }
       .bienvenida,
       .cta-login {
