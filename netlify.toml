@@ -1,0 +1,17 @@
+[build]
+  command = "npm install && npm run build"
+  publish = "dist/RestauranteItq/browser"
+
+# Proxy hacia la API (solo disponible por http). Evita el bloqueo por
+# "mixed content" al servir el sitio por https.
+[[redirects]]
+  from = "/api/*"
+  to = "http://restauranteitqnet.runasp.net/:splat"
+  status = 200
+  force = true
+
+# Angular es una SPA: todas las rutas sirven index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
