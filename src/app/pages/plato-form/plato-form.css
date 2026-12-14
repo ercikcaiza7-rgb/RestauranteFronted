@@ -86,7 +86,13 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: end;
-  gap: 16px;
+  gap: 20px;
+}
+
+.fila-doble .campo input,
+.fila-doble .campo select {
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .vista-previa {
@@ -175,7 +181,7 @@
   font-weight: 650;
 }
 
-@media (max-width: 620px) {
+@media (max-width: 640px) {
   .fila-doble {
     grid-template-columns: 1fr;
   }
