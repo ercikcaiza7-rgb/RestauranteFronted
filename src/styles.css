@@ -67,6 +67,12 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+.auth-switch a,
+.back-link {
+  text-decoration: none;
+  font-weight: 600;
+}
+
 :focus-visible {
   outline: 3px solid rgb(180 78 42 / 55%);
   outline-offset: 3px;

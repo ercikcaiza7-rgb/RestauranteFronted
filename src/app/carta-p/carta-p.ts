@@ -1,5 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MenuApi } from '../services/menu-api';
 import { Carrito } from '../services/carrito';
@@ -57,6 +57,25 @@ export class CartaP {
     const mesa = Number(this.route.snapshot.queryParamMap.get('mesa'));
     if (Number.isInteger(mesa) && mesa > 0) {
       this.carrito.mesaSeleccionada.set(mesa);
+    }
+
+    const categoriaParam = this.route.snapshot.queryParamMap.get('categoria');
+    if (categoriaParam) {
+      effect(() => {
+        const categorias = this.categorias();
+        const categoriaId = Number(categoriaParam);
+        const categoria = categorias.find((item) =>
+          Number.isInteger(categoriaId)
+            ? item.id === categoriaId
+            : item.nombre === categoriaParam
+        );
+
+        if (categoria) {
+          this.categoriaFiltro.set(categoria.nombre);
+        } else if (!Number.isInteger(categoriaId)) {
+          this.categoriaFiltro.set(categoriaParam);
+        }
+      });
     }
   }
 
