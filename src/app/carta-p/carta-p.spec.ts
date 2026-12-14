@@ -17,8 +17,8 @@ describe('CartaP', () => {
     fixture = TestBed.createComponent(CartaP);
     component = fixture.componentInstance;
     const http = TestBed.inject(HttpTestingController);
-    http.expectOne('http://localhost:5218/platos').flush([]);
-    http.expectOne('http://localhost:5218/categorias').flush([]);
+    http.expectOne('http://restauranteitqnet.runasp.net/platos').flush([]);
+    http.expectOne('http://restauranteitqnet.runasp.net/categorias').flush([]);
     await fixture.whenStable();
     http.verify();
   });

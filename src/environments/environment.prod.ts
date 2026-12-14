@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'http://localhost:5218',
+  apiUrl: 'http://restauranteitqnet.runasp.net',
 };
