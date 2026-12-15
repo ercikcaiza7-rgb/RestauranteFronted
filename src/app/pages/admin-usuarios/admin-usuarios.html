@@ -1,0 +1,176 @@
+<section class="admin-wrapper">
+  <div class="admin-container">
+    <header class="admin-header">
+      <div>
+        <span class="eyebrow">Administración de usuarios</span>
+        <h1 class="titulo-principal">Usuarios</h1>
+        <p class="subtitulo">Crea, edita y administra el acceso de los usuarios.</p>
+      </div>
+    </header>
+
+    @if (error()) {
+      <div class="alerta-error" role="alert">{{ error() }}</div>
+    }
+    @if (mensajeExito()) {
+      <div class="alerta-exito" role="status">{{ mensajeExito() }}</div>
+    }
+
+    <section class="form-card" aria-labelledby="form-usuario">
+      <h2 id="form-usuario">
+        {{ usuarioEditando() ? 'Editar usuario' : 'Crear usuario' }}
+      </h2>
+      <div class="form-grid">
+        <label>
+          Nombre
+          <input
+            type="text"
+            maxlength="100"
+            [ngModel]="nombre()"
+            (ngModelChange)="nombre.set($event)"
+            placeholder="Ej. Ana Pérez"
+          />
+        </label>
+
+        <label>
+          Correo
+          <input
+            type="email"
+            maxlength="150"
+            [ngModel]="correo()"
+            (ngModelChange)="correo.set($event)"
+            placeholder="correo@ejemplo.com"
+          />
+        </label>
+
+        <label>
+          Rol
+          <select
+            [ngModel]="rol()"
+            (ngModelChange)="rol.set($event)"
+          >
+            @for (opcion of roles; track opcion) {
+              <option [value]="opcion">{{ opcion }}</option>
+            }
+          </select>
+        </label>
+
+        <label>
+          Contraseña
+          <div class="password-field">
+            <input
+              [type]="mostrarPassword() ? 'text' : 'password'"
+              minlength="8"
+              autocomplete="new-password"
+              [ngModel]="password()"
+              (ngModelChange)="password.set($event)"
+              placeholder="Mínimo 8 caracteres"
+            />
+            <button
+              type="button"
+              class="btn-toggle-password"
+              [attr.aria-label]="mostrarPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+              [attr.aria-pressed]="mostrarPassword()"
+              (click)="togglePassword()"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+          <small class="field-help">
+            @if (usuarioEditando()) {
+              Dejar en blanco para mantener la contraseña actual
+            } @else {
+              Obligatoria, mínimo 8 caracteres
+            }
+          </small>
+        </label>
+
+        <div class="form-actions">
+          <button type="button" class="btn-agregar" [disabled]="guardando()" (click)="guardar()">
+            {{ guardando() ? 'Guardando...' : usuarioEditando() ? 'Guardar cambios' : 'Crear usuario' }}
+          </button>
+          @if (usuarioEditando()) {
+            <button type="button" class="btn-secundario" (click)="cancelarEdicion()">Cancelar</button>
+          }
+        </div>
+      </div>
+    </section>
+
+    @if (usuarioEstado(); as usuario) {
+      <div class="confirmacion-card" role="dialog" aria-label="Confirmar cambio de estado">
+        <p>
+          ¿Deseas <strong>{{ usuario.activo ? 'desactivar' : 'activar' }}</strong>
+          al usuario <strong>{{ usuario.nombre }}</strong>?
+        </p>
+        <div class="confirmacion-botones">
+          <button
+            type="button"
+            class="btn-confirmar-si"
+            [disabled]="guardandoEstado()"
+            (click)="confirmarCambioEstado()"
+          >
+            Sí, {{ usuario.activo ? 'desactivar' : 'activar' }}
+          </button>
+          <button
+            type="button"
+            class="btn-confirmar-no"
+            [disabled]="guardandoEstado()"
+            (click)="cancelarCambioEstado()"
+          >
+            No, cancelar
+          </button>
+        </div>
+      </div>
+    }
+
+    @if (cargando()) {
+      <p class="estado-carga">Cargando usuarios...</p>
+    } @else {
+      <div class="tabla-card">
+        <table class="tabla-usuarios">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Rol</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (usuario of usuarios(); track usuario.id) {
+              <tr>
+                <td><strong>{{ usuario.nombre }}</strong></td>
+                <td class="col-correo">{{ usuario.correo }}</td>
+                <td>
+                  <span class="badge-rol">{{ usuario.rol }}</span>
+                </td>
+                <td>
+                  <span class="badge-estado" [class.no-activo]="!usuario.activo">
+                    {{ usuario.activo ? 'Activo' : 'Inactivo' }}
+                  </span>
+                </td>
+                <td class="col-acciones">
+                  <button type="button" class="btn-accion-editar" (click)="editar(usuario)">
+                    Editar
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-accion-eliminar"
+                    (click)="pedirConfirmacionEstado(usuario)"
+                  >
+                    {{ usuario.activo ? 'Desactivar' : 'Activar' }}
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="5" class="vacio">No hay usuarios registrados.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

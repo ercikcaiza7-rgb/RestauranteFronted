@@ -15,6 +15,7 @@ import { AdminPlatos } from './pages/admin-platos/admin-platos';
 import { Registro } from './registro/registro';
 import { AdminMesas } from './pages/admin-mesas/admin-mesas';
 import { AdminCategorias } from './pages/admin-categorias/admin-categorias';
+import { AdminUsuarios } from './pages/admin-usuarios/admin-usuarios';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -93,6 +94,12 @@ export const routes: Routes = [
   {
     path: 'admin/categorias',
     component: AdminCategorias,
+    canActivate: [authGuard, rolGuard],
+    data: { roles: ['Administrador'] },
+  },
+  {
+    path: 'admin/usuarios',
+    component: AdminUsuarios,
     canActivate: [authGuard, rolGuard],
     data: { roles: ['Administrador'] },
   },
