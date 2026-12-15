@@ -41,7 +41,7 @@ section[id] {
   scroll-margin-top: 68px;
 }
 
-button,
+button:not(.password-toggle):not(.menu-toggle),
 .btn,
 a.btn,
 [class^="btn-"],
@@ -54,6 +54,7 @@ a.btn,
   text-decoration: none !important;
   line-height: 1.2 !important;
 }
+
 
 button,
 input,
