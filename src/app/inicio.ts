@@ -74,6 +74,7 @@ import { Carrito } from './services/carrito';
       display: grid;
       place-items: center;
       overflow: hidden;
+      border-radius: 24px;
       background:
         url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=90')
         center / cover;
@@ -91,6 +92,7 @@ import { Carrito } from './services/carrito';
       position: relative;
       z-index: 1;
       width: min(1120px, calc(100% - 2.5rem));
+      padding-bottom: clamp(40px, 6vw, 60px);
       color: #ffffff;
     }
 
