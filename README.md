@@ -1,59 +1,35 @@
-# RestauranteItq
+# Restaurante ITQ – Frontend Web (Angular)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Aplicación web responsiva desarrollada en **Angular** (Standalone Components + Signals) para la gestión de pedidos mediante escaneo de códigos QR por mesa, catálogo gastronómico por categorías, flujo de atención en sala y cocina, y panel administrativo completo.
 
-## Development server
+## Enlace en Producción
+* **Aplicación Web (Netlify):** `restauranteerick.netlify.app`
+* **Backend API (MonsterASP.NET):** `https://admin.monsterasp.net/app/dashboard`
 
-To start a local development server, run:
+## Tecnologías Utilizadas
+* **Angular** (Standalone Components, Signals, Reactive/Template Forms, Functional Guards & HTTP Interceptors)
+* **TypeScript / HTML5 / CSS3** (Diseño responsivo móvil y escritorio)
+* **Despliegue continuo:** GitHub + Netlify
 
-```bash
-ng serve
-```
+## Roles y Funcionalidades Principales
+* **Cliente / Visitante:** Exploración de carta y categorías, filtrado por nombre o categoría, escaneo de QR por mesa (`?mesa=X`), carrito de compras y seguimiento de pedido.
+* **Mesero:** Visualización de pedidos entrantes, confirmación de órdenes (`Pendiente` -> `Confirmado`) y entrega en mesa (`Listo` -> `Entregado`).
+* **Cocina:** Tablero de preparación de pedidos (`Confirmado` -> `EnPreparacion` -> `Listo`).
+* **Administrador:** Gestión completa de platos con previsualización de imagen, categorías, usuarios y roles, generación/descarga de códigos QR por mesa y reporte diario de ventas.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Cómo Ejecutar el Proyecto Localmente
+1. Clonar el repositorio e ingresar a la carpeta del proyecto:
+   ```bash
+   git clone https://github.com
+   cd RestauranteFronted/RestauranteItq
+   ```
+2. Instalar dependencias:
+   ```bash
+   npm install
+   ```
+3. Verificar la URL de la API en `src/environments/environment.ts` (apunta por defecto a producción; para pruebas locales cambiar `apiUrl` a `http://localhost:5xxx`).
+4. Iniciar el servidor de desarrollo:
+   ```bash
+   npm start
+   ```
+5. Abrir el navegador en `http://localhost:4200`.
