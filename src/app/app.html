@@ -22,42 +22,42 @@
     >
       <ul class="nav-list">
         <li>
-          <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+          <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenus()">
             Inicio
           </a>
         </li>
-        <li><a routerLink="/carta" routerLinkActive="active">Carta</a></li>
+        <li><a routerLink="/carta" routerLinkActive="active" (click)="cerrarMenus()">Carta</a></li>
         <li>
-          <a routerLink="/pedido" routerLinkActive="active" class="nav-carrito">
+          <a routerLink="/pedido" routerLinkActive="active" class="nav-carrito" (click)="cerrarMenus()">
             🛒 Pedido ({{ carrito.cantidad() }}) · {{ carrito.total() | currency }}
           </a>
         </li>
-        <li><a routerLink="/categorias" routerLinkActive="active">Categorías</a></li>
+        <li><a routerLink="/categorias" routerLinkActive="active" (click)="cerrarMenus()">Categorías</a></li>
 
         @if (auth.tieneRol('Mesero', 'Administrador')) {
-          <li><a routerLink="/mesero" routerLinkActive="active">Mesero</a></li>
+          <li><a routerLink="/mesero" routerLinkActive="active" (click)="cerrarMenus()">Mesero</a></li>
         }
         @if (auth.tieneRol('Cocina', 'Administrador')) {
-          <li><a routerLink="/cocina" routerLinkActive="active">Cocina</a></li>
+          <li><a routerLink="/cocina" routerLinkActive="active" (click)="cerrarMenus()">Cocina</a></li>
         }
 
         @if (auth.tieneRol('Administrador')) {
-          <li class="admin-menu">
-            <details>
+          <li class="admin-menu admin-dropdown">
+            <details [open]="adminMenuAbierto()" (toggle)="onAdminMenuToggle($event)">
               <summary>Administración <span aria-hidden="true">▾</span></summary>
               <div class="admin-submenu">
-                <a routerLink="/admin/platos" routerLinkActive="active">Administrar platos</a>
-                <a routerLink="/admin/categorias" routerLinkActive="active">Administrar categorías</a>
-                <a routerLink="/admin/usuarios" routerLinkActive="active">Administrar usuarios</a>
-                <a routerLink="/admin/mesas" routerLinkActive="active">Mesas y QR</a>
-                <a routerLink="/reporte" routerLinkActive="active">Reporte del día</a>
+                <a routerLink="/admin/platos" routerLinkActive="active" (click)="cerrarMenus()">Administrar platos</a>
+                <a routerLink="/admin/categorias" routerLinkActive="active" (click)="cerrarMenus()">Administrar categorías</a>
+                <a routerLink="/admin/usuarios" routerLinkActive="active" (click)="cerrarMenus()">Administrar usuarios</a>
+                <a routerLink="/admin/mesas" routerLinkActive="active" (click)="cerrarMenus()">Mesas y QR</a>
+                <a routerLink="/reporte" routerLinkActive="active" (click)="cerrarMenus()">Reporte del día</a>
               </div>
             </details>
           </li>
         }
 
         @if (!auth.estaLogueado()) {
-          <li><a routerLink="/login" routerLinkActive="active">Iniciar sesión</a></li>
+          <li><a routerLink="/login" routerLinkActive="active" (click)="cerrarMenus()">Iniciar sesión</a></li>
         }
       </ul>
     </nav>
