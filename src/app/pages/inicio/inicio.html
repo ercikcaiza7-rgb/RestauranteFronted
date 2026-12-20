@@ -174,28 +174,7 @@
     </div>
   </section>
 
-  @if (auth.usuarioActual(); as u) {
-    <section class="bienvenida">
-      <div>
-        <span>Sesión activa</span>
-        <h2>Bienvenido, {{ u.nombre }}</h2>
-        <p>{{ u.rol }}</p>
-      </div>
-      <div class="accesos">
-        @if (u.rol === 'Administrador') {
-          <a routerLink="/admin/platos">Administrar platos</a>
-          <a routerLink="/reporte">Reporte del día</a>
-        }
-        @if (u.rol === 'Cocina' || u.rol === 'Administrador') {
-          <a routerLink="/cocina">Pedidos de cocina</a>
-        }
-        @if (u.rol === 'Mesero' || u.rol === 'Administrador') {
-          <a routerLink="/mesero">Panel de mesero</a>
-        }
-        <button type="button" (click)="auth.cerrarSesion()">Cerrar sesión</button>
-      </div>
-    </section>
-  } @else {
+  @if (!auth.estaLogueado()) {
     <section class="cta-login">
       <div>
         <h2>¿Listo para pedir?</h2>

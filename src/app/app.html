@@ -78,6 +78,18 @@
         @if (!auth.estaLogueado()) {
           <li><a routerLink="/login" routerLinkActive="active" (click)="cerrarMenus()">Iniciar sesión</a></li>
         }
+
+        @if (auth.usuarioActual(); as usuario) {
+          <li class="mobile-session">
+            <div class="mobile-session-card" aria-label="Sesión activa">
+              <div class="mobile-session-details">
+                <strong>{{ usuario.nombre }}</strong>
+                <span>{{ usuario.rol }}</span>
+              </div>
+              <button class="mobile-logout-button" type="button" (click)="salir()">Cerrar sesión</button>
+            </div>
+          </li>
+        }
       </ul>
     </nav>
 
