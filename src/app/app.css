@@ -339,25 +339,82 @@
   position: fixed;
   bottom: 20px;
   left: 20px;
-  z-index: 950;
+  z-index: 95;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #25D366;
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
   display: inline-flex;
-  min-height: 42px;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0 16px;
-  border-radius: 999px;
-  background: #25d366;
-  color: #092d17;
-  box-shadow: 0 10px 28px rgb(24 50 36 / 25%);
-  font-weight: 800;
+  justify-content: center;
   text-decoration: none;
+  transition: transform 220ms ease, box-shadow 220ms ease;
 }
 
 .whatsapp-float svg {
-  width: 24px;
-  height: 24px;
-  fill: currentColor;
+  width: 30px;
+  height: 30px;
   flex: 0 0 auto;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 14px 30px rgba(37, 211, 102, 0.42);
+}
+
+.whatsapp-float:focus-visible {
+  outline: 3px solid #fffdf8;
+  outline-offset: 3px;
+}
+
+.pedido-toast {
+  position: fixed;
+  top: 88px;
+  right: 20px;
+  z-index: 120;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 32px;
+  width: min(390px, calc(100vw - 40px));
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px 14px 14px;
+  border-left: 5px solid #d59a45;
+  border-radius: 14px;
+  background: #1b3d33;
+  color: #fffdf8;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+}
+
+.pedido-toast-icon { display: grid; place-items: center; color: #d59a45; }
+
+.pedido-toast-content {
+  min-width: 0;
+}
+
+.pedido-toast-content strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 1rem;
+}
+
+.pedido-toast-content p {
+  margin: 0;
+  color: #edf5f1;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.pedido-toast-close {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: #fffdf8;
+  cursor: pointer;
+  font-size: 1.35rem;
+  line-height: 1;
 }
 
 @media (max-width: 900px) {
@@ -464,17 +521,15 @@
 
 @media (max-width: 520px) {
   .whatsapp-float {
-    bottom: 14px;
-    left: 14px;
-    min-height: 42px;
-    padding: 0 12px;
+    bottom: 18px;
+    left: 18px;
+    z-index: 95;
   }
 
-  .whatsapp-float span {
-    max-width: 8.5rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  .pedido-toast {
+    top: 78px;
+    right: 12px;
+    width: calc(100vw - 24px);
   }
 
   .navbar-shell {

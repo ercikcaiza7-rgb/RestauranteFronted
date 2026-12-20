@@ -175,11 +175,33 @@
   rel="noopener"
   class="whatsapp-float"
   aria-label="¿Ayuda? Escríbenos por WhatsApp"
+  title="¿Necesitas ayuda? Escríbenos"
 >
-  <svg viewBox="0 0 32 32" aria-hidden="true">
+  <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
     <path
+      fill="#ffffff"
       d="M16.004 3C8.83 3 3 8.83 3 16.004c0 2.29.6 4.54 1.74 6.52L3.1 28.9l6.53-1.71a13.0 13.0 0 0 0 6.374 1.66C23.174 28.85 29 23.02 29 15.85 29 8.68 23.174 3 16.004 3Zm7.407 11.485a10.217 10.217 0 0 1-16.41 12.089l-1.196 4.365 4.468-1.172a10.214 10.214 0 0 0 13.138-15.282Zm-5.421 7.403h-.004a8.5 8.5 0 0 1-4.345-1.191l-.312-.185-3.228.847.862-3.146-.203-.323a8.53 8.53 0 1 1 7.23 3.998Zm-5.421-7.403c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.296-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.464 1.065 2.878 1.213 3.074.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414-.074-.123-.272-.198-.57-.347Z"
     />
   </svg>
-  <span>¿Ayuda? Escríbenos</span>
 </a>
+
+@if (toast(); as notificacion) {
+  <section class="pedido-toast" role="status" aria-live="polite">
+    <div class="pedido-toast-icon" aria-hidden="true">
+      @if (notificacion.tipo === 'Entregado') {
+        <svg width="22" height="22" viewBox="0 0 24 24">
+          <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      } @else {
+        <svg width="22" height="22" viewBox="0 0 24 24">
+          <path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 20h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      }
+    </div>
+    <div class="pedido-toast-content">
+      <strong>{{ notificacion.titulo }}</strong>
+      <p>{{ notificacion.descripcion }}</p>
+    </div>
+    <button type="button" class="pedido-toast-close" aria-label="Cerrar notificación" (click)="cerrarToast()">×</button>
+  </section>
+}
