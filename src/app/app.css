@@ -12,12 +12,12 @@
 .app-header {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 100;
   height: 68px;
-  border-bottom: 1px solid rgb(203 189 171 / 72%);
-  background: rgb(255 253 248 / 96%);
-  box-shadow: 0 8px 24px rgb(55 43 30 / 7%);
-  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(222, 213, 198, 0.85);
+  background: rgba(255, 253, 248, 0.88);
+  box-shadow: 0 4px 24px rgba(32, 38, 32, 0.05);
+  backdrop-filter: blur(12px);
 }
 
 .navbar-shell {
@@ -130,8 +130,27 @@
 }
 
 .nav-list a.active {
+  position: relative;
   background: #e6eee8;
   color: var(--accent-forest);
+}
+
+.nav-list a.active::after {
+  content: "";
+  position: absolute;
+  right: 0.72rem;
+  bottom: 0.15rem;
+  left: 0.72rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b44e2a, #d59a45);
+  transform-origin: center;
+  animation: navIndicator 220ms ease-out both;
+}
+
+@keyframes navIndicator {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
 }
 
 .nav-list a.nav-carrito {
@@ -337,7 +356,7 @@
   flex: 0 0 auto;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 900px) {
   .navbar-shell {
     display: flex;
   }

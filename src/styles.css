@@ -41,7 +41,7 @@ section[id] {
   scroll-margin-top: 68px;
 }
 
-button:not(.password-toggle):not(.menu-toggle),
+button:not(.password-toggle):not(.menu-toggle):not(.carousel-dot):not(.carousel-arrow),
 .btn,
 a.btn,
 [class^="btn-"],
@@ -96,3 +96,193 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Inicio: secciones visuales adicionales */
+.how-it-works,
+.testimonials {
+  margin-top: 3.25rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.experience-heading {
+  justify-content: center;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+}
+
+.metrics-band {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(213, 154, 69, 0.72);
+  border-radius: 18px;
+  background: #1b3d33;
+}
+
+.metric {
+  min-height: 112px;
+  display: grid;
+  place-content: center;
+  gap: 0.25rem;
+  padding: 1rem;
+  border-right: 1px solid rgba(213, 154, 69, 0.28);
+  color: #fff;
+  text-align: center;
+}
+
+.metric:last-child { border-right: 0; }
+.metric strong { font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.15rem); color: #f3c16c; }
+.metric span { color: #edf4f0; font-size: 0.78rem; font-weight: 750; }
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.step-card {
+  position: relative;
+  min-height: 178px;
+  padding: 1.35rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg-surface);
+  box-shadow: 0 10px 24px rgba(55, 43, 30, 0.07);
+}
+
+.step-card:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 44%;
+  right: -1.15rem;
+  width: 1.05rem;
+  height: 2px;
+  background: linear-gradient(90deg, #d59a45, #b44e2a);
+}
+
+.step-number {
+  display: block;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #d59a45, #b44e2a);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.step-card h3 { margin: 0 0 0.35rem; }
+.step-card p { margin: 0; color: var(--text-muted); line-height: 1.45; }
+
+.tradition-banner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 360px;
+  margin-top: 3.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(213, 154, 69, 0.48);
+  border-radius: 24px;
+  background: #1b3d33;
+}
+
+.tradition-image { min-height: 360px; }
+.tradition-image img { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+.tradition-content {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  color: #fff;
+}
+
+.tradition-badge {
+  margin-bottom: 0.85rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgba(243, 193, 108, 0.72);
+  border-radius: 999px;
+  color: #f3c16c;
+  font-size: 0.72rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.tradition-content h2 {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 3.7rem);
+  line-height: 0.98;
+}
+
+.tradition-content p { margin: 0 0 1.25rem; color: #e8efe9; line-height: 1.55; }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.testimonial-card {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg-surface);
+  box-shadow: 0 10px 24px rgba(55, 43, 30, 0.07);
+}
+
+.reviewer { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+.avatar {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border: 1px solid rgba(213, 154, 69, 0.55);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1b3d33, #27594a);
+  color: #f3c16c;
+  font-weight: 850;
+}
+.reviewer div { display: grid; }
+.reviewer div span { color: var(--text-muted); font-size: 0.75rem; }
+.stars { display: flex; gap: 3px; margin-bottom: 0.65rem; color: #d59a45; }
+.stars svg { width: 17px; height: 17px; fill: currentColor; }
+.testimonial-card p { margin: 0; color: var(--text-muted); line-height: 1.55; }
+
+@media (max-width: 900px) {
+  .metrics-band { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric:nth-child(2) { border-right: 0; }
+  .metric:nth-child(-n+2) { border-bottom: 1px solid rgba(213, 154, 69, 0.28); }
+  .steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .step-card:not(:last-child)::after { display: none; }
+  .tradition-banner { grid-template-columns: 1fr 1fr; }
+  .testimonials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .tradition-banner { grid-template-columns: 1fr; }
+  .tradition-image { min-height: 230px; height: 230px; }
+  .tradition-content { padding: 1.35rem; }
+  .tradition-content h2 { font-size: 2.15rem; }
+  .steps-grid,
+  .testimonials-grid { grid-template-columns: 1fr; }
+}
+

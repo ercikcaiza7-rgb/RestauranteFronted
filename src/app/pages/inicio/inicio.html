@@ -12,6 +12,36 @@
     </div>
   </section>
 
+  <section class="how-it-works" aria-labelledby="how-title">
+    <div class="section-heading experience-heading">
+      <div>
+        <span class="eyebrow">Simple y rápido</span>
+        <h2 id="how-title">Cómo funciona tu pedido en 3 pasos</h2>
+      </div>
+    </div>
+    <div class="steps-grid">
+      <article class="step-card">
+        <span class="step-number">01</span>
+        <div><h3>Escanea el QR de tu mesa</h3><p>Accede a la carta desde tu celular.</p></div>
+      </article>
+      <article class="step-card">
+        <span class="step-number">02</span>
+        <div><h3>Elige tus platos favoritos</h3><p>Personaliza tu pedido sin esperas.</p></div>
+      </article>
+      <article class="step-card">
+        <span class="step-number">03</span>
+        <div><h3>Recibe tu orden recién hecha</h3><p>La cocina prepara y sigue tu pedido.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="metrics-band" aria-label="Indicadores destacados">
+    <div class="metric"><strong>+15</strong><span>Platos Típicos</span></div>
+    <div class="metric"><strong>100%</strong><span>Pedido Digital QR</span></div>
+    <div class="metric"><strong>&lt; 15 min</strong><span>Tiempo Promedio</span></div>
+    <div class="metric"><strong>4.9 ★</strong><span>Satisfacción</span></div>
+  </section>
+
   <section class="specialties" aria-labelledby="specialties-title">
     <div class="section-heading">
       <div>
@@ -19,8 +49,8 @@
         <h2 id="specialties-title">Especialidades de la Casa</h2>
       </div>
       <div class="carousel-controls" aria-label="Controles del carrusel">
-        <button type="button" (click)="previousSpecialty()" aria-label="Plato anterior">‹</button>
-        <button type="button" (click)="nextSpecialty()" aria-label="Plato siguiente">›</button>
+        <button class="carousel-arrow" type="button" (click)="previousSpecialty()" aria-label="Plato anterior">‹</button>
+        <button class="carousel-arrow" type="button" (click)="nextSpecialty()" aria-label="Plato siguiente">›</button>
       </div>
     </div>
 
@@ -52,6 +82,7 @@
       <div class="carousel-dots" aria-label="Elegir plato destacado">
         @for (specialty of specialties; track specialty.name; let i = $index) {
           <button
+            class="carousel-dot"
             type="button"
             [class.active]="carouselIndex() === i"
             [attr.aria-label]="'Mostrar plato destacado ' + (i + 1)"
@@ -95,6 +126,50 @@
           </svg>
         </span>
         <div><h3>Seguimiento en Vivo</h3><p>De la cocina a tu mesa con control en tiempo real</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="tradition-banner" aria-label="Tradición y sazón quiteña">
+    <div class="tradition-image">
+      <img src="/platos/churrasco.jpg" alt="Churrasco tradicional ecuatoriano" />
+    </div>
+    <div class="tradition-content">
+      <span class="tradition-badge">★ Tradición Quiteña</span>
+      <h2>Tradición &amp; Sazón Quiteña</h2>
+      <p>Sabores de siempre, preparados con ingredientes frescos y el cariño de nuestra cocina.</p>
+      <a routerLink="/carta" class="btn btn-primario">Descubrir la carta</a>
+    </div>
+  </section>
+
+  <section class="testimonials" aria-labelledby="testimonials-title">
+    <div class="section-heading experience-heading">
+      <div>
+        <span class="eyebrow">Comunidad ITQ</span>
+        <h2 id="testimonials-title">Lo que dicen nuestros comensales</h2>
+      </div>
+    </div>
+    <div class="testimonials-grid">
+      <article class="testimonial-card">
+        <div class="reviewer"><span class="avatar">AM</span><div><strong>Ana Morales</strong><span>Comensal</span></div></div>
+        <div class="stars" aria-label="5 estrellas">
+          <svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg>
+        </div>
+        <p>Escanear el QR fue muy rápido y el plato llegó caliente. La atención fue excelente.</p>
+      </article>
+      <article class="testimonial-card">
+        <div class="reviewer"><span class="avatar">RC</span><div><strong>Raúl Castillo</strong><span>Comensal</span></div></div>
+        <div class="stars" aria-label="5 estrellas">
+          <svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg>
+        </div>
+        <p>El seco de pollo tiene muchísimo sabor tradicional. Pedir desde el celular fue simple y práctico.</p>
+      </article>
+      <article class="testimonial-card">
+        <div class="reviewer"><span class="avatar">LV</span><div><strong>Lucía Vega</strong><span>Comensal</span></div></div>
+        <div class="stars" aria-label="5 estrellas">
+          <svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg>
+        </div>
+        <p>Me encantó el seguimiento de mi pedido. Rápido, moderno y con comida realmente ecuatoriana.</p>
       </article>
     </div>
   </section>
