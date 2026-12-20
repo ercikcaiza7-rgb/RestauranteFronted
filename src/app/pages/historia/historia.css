@@ -1,0 +1,30 @@
+:host { display:block; color:var(--text-primary); background:var(--bg-page); }
+.historia { max-width:1200px; margin:0 auto; padding:0 20px 20px; }
+.historia-hero { display:grid; min-height:280px; place-items:center; border-radius:24px; background:linear-gradient(115deg,#183a30,#1b3d33 70%,rgba(213,154,69,.7)),url('/platos/yahuarlocro.jpg') center/cover; text-align:center; box-shadow:0 18px 45px rgba(27,61,51,.16); }
+.hero-copy { max-width:760px; padding:44px 24px; color:#fffdf8; }
+.eyebrow { color:#d59a45; font-size:.72rem; font-weight:850; letter-spacing:.14em; text-transform:uppercase; }
+.historia-hero h1 { margin:.4rem 0 .75rem; font-family:var(--font-display); font-size:clamp(2.5rem,6vw,4.6rem); line-height:1; }
+.historia-hero p { max-width:650px; margin:0 auto; color:#f4ead7; line-height:1.55; }
+.historia-narrativa { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:3rem; margin-top:3.25rem; }
+.narrativa-copy h2,.section-heading h2,.visitanos h2 { margin:.35rem 0 1rem; font-family:var(--font-display); font-size:clamp(2rem,4vw,3.2rem); line-height:1.05; }
+.narrativa-copy p { color:var(--text-muted); line-height:1.75; }
+.narrativa-foto img { display:block; width:100%; height:390px; object-fit:cover; border-radius:24px; box-shadow:0 18px 40px rgba(27,61,51,.14); }
+.valores { margin-top:3.5rem; }
+.section-heading { margin-bottom:1.25rem; }
+.valores-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.valor-card { min-height:210px; padding:1.35rem; border:1px solid #dfd5c5; border-radius:18px; background:#fffdf8; box-shadow:0 10px 24px rgba(55,43,30,.06); }
+.valor-icon { display:grid; width:46px; height:46px; place-items:center; border-radius:14px; background:#1b3d33; color:#d59a45; font-weight:850; }
+.valor-card h3 { margin:1rem 0 .45rem; font-size:1.08rem; }
+.valor-card p { margin:0; color:var(--text-muted); line-height:1.55; }
+.visitanos { display:grid; grid-template-columns:.78fr 1.22fr; gap:2rem; margin-top:3.5rem; padding:1.5rem; border:1px solid #dfd5c5; border-radius:24px; background:#fffdf8; }
+.visitanos-info { align-self:center; padding:.5rem 1rem; }
+.visitanos address { margin-bottom:1.25rem; color:var(--text-muted); font-style:normal; line-height:1.65; }
+.visitanos dl { margin:0 0 1.25rem; }
+.visitanos dl div { margin-bottom:.65rem; }
+.visitanos dt { color:#b44e2a; font-size:.72rem; font-weight:850; text-transform:uppercase; }
+.visitanos dd { margin:.15rem 0 0; }
+.visitanos dd a { color:inherit; text-decoration:none; }
+.btn-carta { display:inline-flex; min-height:44px; align-items:center; justify-content:center; padding:.8rem 1.1rem; border-radius:12px; background:linear-gradient(135deg,#b44e2a,#d59a45); color:#fff; font-weight:800; text-decoration:none; box-shadow:0 10px 24px rgba(180,78,42,.22); }
+.mapa iframe { display:block; width:100%; min-height:320px; border:1px solid #dfd5c5; border-radius:20px; }
+@media (max-width:900px) { .historia-narrativa,.visitanos { grid-template-columns:1fr; } .valores-grid { grid-template-columns:1fr 1fr; } .valor-card:last-child { grid-column:1/-1; } }
+@media (max-width:600px) { .historia { padding-inline:10px; } .historia-hero { min-height:310px; } .historia-narrativa { gap:1.25rem; margin-top:2.25rem; } .narrativa-foto img { height:260px; } .valores-grid { grid-template-columns:1fr; } .valor-card:last-child { grid-column:auto; } .visitanos { padding:12px; } .visitanos-info { padding:.5rem; } .mapa iframe { min-height:300px; } }

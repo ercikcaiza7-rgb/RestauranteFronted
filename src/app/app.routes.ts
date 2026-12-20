@@ -16,6 +16,7 @@ import { Registro } from './registro/registro';
 import { AdminMesas } from './pages/admin-mesas/admin-mesas';
 import { AdminCategorias } from './pages/admin-categorias/admin-categorias';
 import { AdminUsuarios } from './pages/admin-usuarios/admin-usuarios';
+import { Historia } from './pages/historia/historia';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -24,6 +25,7 @@ export const routes: Routes = [
   { path: 'categorias', component: Categorias },
   { path: 'login', component: Login },
   { path: 'registro', component: Registro },
+  { path: 'historia', component: Historia },
 
   // Ruta /panel pedida en la rúbrica
   {
