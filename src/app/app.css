@@ -242,7 +242,7 @@
   grid-area: menu;
 }
 
-.mobile-session {
+.mobile-session-block {
   display: none;
 }
 
@@ -365,57 +365,35 @@
     display: flex;
   }
 
-  @media (min-width: 960px) and (max-width: 1100px) {
-    .session-panel {
-      display: none;
-    }
+  .session-panel {
+    display: none;
+  }
 
-    .mobile-session {
-      display: block;
-    }
+  .mobile-session-block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #e6ddd0;
+  }
 
-    .mobile-session-card {
-      display: flex;
-      width: 100%;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-top: 0.35rem;
-      padding: 0.75rem;
-      border: 1px solid #e4b9ad;
-      border-radius: var(--radius-md);
-      background: #fff8f4;
-    }
+  .mobile-session-info {
+    color: var(--text-primary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
 
-    .mobile-session-details {
-      display: grid;
-      min-width: 0;
-      gap: 0.12rem;
-    }
-
-    .mobile-session-details strong {
-      overflow: hidden;
-      color: var(--text-primary);
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .mobile-session-details span {
-      color: #8f2f20;
-      font-size: 0.76rem;
-      font-weight: 750;
-    }
-
-    .mobile-logout-button {
-      min-height: 42px !important;
-      flex: 0 0 auto;
-      padding: 0 0.85rem;
-      border: 1px solid #d89c8b;
-      border-radius: var(--radius-md);
-      background: #fffdf8;
-      color: #8f2f20;
-      font-weight: 800;
-    }
+  .mobile-logout-btn {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 12px;
+    border: 1px solid #d4a393;
+    background: #fff5f2;
+    color: #b44e2a;
+    font-weight: 700;
   }
 
   .menu-toggle {
